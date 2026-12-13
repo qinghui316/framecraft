@@ -1,0 +1,19 @@
+{
+  "title": "Press / Make a contact sheet",
+  "summary": "A pointer picks a photo set, drops it into a prompt and develops a contact sheet.",
+  "best_for": [
+    "prompt tools",
+    "causal interaction demos"
+  ],
+  "aspect": "16:9",
+  "copy": {
+    "templates/blank/vendor/gsap.min.js": "vendor/gsap.min.js",
+    "templates/blank/vendor/GSAP-LICENSE.txt": "vendor/GSAP-LICENSE.txt",
+    "templates/blank/vendor/GSAP-LICENSE.html": "vendor/GSAP-LICENSE.html",
+    "fonts/Inter-var.woff": "assets/fonts/Inter-var.woff",
+    "fonts/NotoSansSC-500.woff": "assets/fonts/NotoSansSC-500.woff",
+    "fonts/NotoSansSC-700.woff": "assets/fonts/NotoSansSC-700.woff",
+    "fonts/OFL.txt": "assets/fonts/OFL.txt",
+    "fonts/LICENSES.md": "assets/fonts/LICENSES.md"
+  }
+}

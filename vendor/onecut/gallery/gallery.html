@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motion primitive gallery · onecut</title>
+  <style>
+    @font-face { font-family: Inter; src: url("../fonts/Inter-var.woff") format("woff"); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: "EB Garamond"; src: url("../fonts/EBGaramond-400.woff") format("woff"); font-weight: 400; font-style: normal; }
+    @font-face { font-family: "EB Garamond"; src: url("../fonts/EBGaramond-600.woff") format("woff"); font-weight: 600; font-style: normal; }
+    @font-face { font-family: "Noto Sans SC"; src: url("../fonts/NotoSansSC-500.woff") format("woff"); font-weight: 500; font-style: normal; }
+    @font-face { font-family: "Noto Sans SC"; src: url("../fonts/NotoSansSC-700.woff") format("woff"); font-weight: 700; font-style: normal; }
+    :root { color-scheme: light; font: 500 16px Inter, "Noto Sans SC", sans-serif; font-synthesis: none; background: #f6f7f5; color: #18181b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { margin: 0 auto; max-width: 1460px; padding: 24px clamp(16px, 4vw, 56px) 40px; }
+    a { color: inherit; text-underline-offset: .24em; }
+    a:hover, a[aria-current] { color: #15803d; font-weight: 600; }
+    h1, h2, p { margin: 0; }
+    .brand { display: inline-block; margin-bottom: 16px; font-size: 13px; font-weight: 600; color: #52525b; }
+    .heading { display: flex; align-items: baseline; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 16px; }
+    h1 { font-size: clamp(24px, 3vw, 42px); font-weight: 600; letter-spacing: -.03em; }
+    .heading p { color: #52525b; }
+    canvas { display: block; width: 100%; height: auto; background: #f6f7f5; border: 1px solid #e2e6e3; border-radius: 12px; }
+    .transport { display: flex; align-items: center; gap: 16px; padding: 12px 0; }
+    button { min-width: 80px; min-height: 40px; border: 0; border-radius: 8px; background: #18181b; color: #f6f7f5; font: inherit; cursor: pointer; }
+    input { flex: 1; min-width: 0; accent-color: #15803d; }
+    output { min-width: 7ch; text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; }
+    nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 24px; border-top: 1px solid #e2e6e3; padding-top: 14px; }
+    nav h2 { font-size: 12px; font-weight: 600; color: #52525b; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .07em; }
+    nav a { display: block; width: fit-content; padding: 4px 0; font-size: 14px; }
+    .capture main { max-width: none; padding: 0; }
+    .capture .brand, .capture .heading, .capture .transport, .capture nav { display: none; }
+    .capture canvas { border: 0; border-radius: 0; }
+  </style>
+</head>
+<body>
+<main>
+  <a class="brand" href="gallery.html">onecut / studio gallery</a>
+  <div class="heading"><h1 id="name">Motion primitives</h1><p id="description"></p></div>
+  <canvas id="stage" width="1920" height="1080" role="img" aria-labelledby="name" aria-describedby="description"></canvas>
+  <div class="transport">
+    <button type="button" id="play" disabled>Play</button>
+    <input id="time" type="range" min="0" value="0" step="0.001" aria-label="Demo time in seconds" disabled>
+    <output id="clock" for="time"></output>
+  </div>
+  <nav id="library" aria-label="Motion primitives"></nav>
+</main>
+<script src="../runtime/om.js"></script>
+<script src="../runtime/om-motion.js"></script>
+<script>
+  'use strict';
+
+  const M = OM.motion;
+  const W = 1920, H = 1080, X = W / 2, Y = H / 2;
+  const ground = '#f6f7f5', surface = '#ffffff', slate = '#edf0ed', ink = '#18181b', mute = '#58625c';
+  const accent = '#15803d', accentSoft = '#e1f3e6', line = '#d4d9d5';
+  const sans = 'Inter, "Noto Sans SC", sans-serif';
+  const serif = '"EB Garamond", "Noto Sans SC", serif';
+  const ctx = document.querySelector('#stage').getContext('2d');
+
+  function studioGround() {
+    const g = ctx.createRadialGradient(810, 300, 80, X, Y, 1160);
+    g.addColorStop(0, '#fefefc');
+    g.addColorStop(.58, '#fafbf9');
+    g.addColorStop(1, ground);
+    rect({ x: 0, y: 0, w: W, h: H }, g);
+  }
+
+  function rect({ x, y, w, h, r = 0 }, color, stroke = null, lw = 1) {
+    if (w <= 0 || h <= 0) return;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2));
+    if (color) { ctx.fillStyle = color; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+  }
+
+  function card(b, fill = surface, { shadow = true, border = line } = {}) {
+    if (b.w <= 0 || b.h <= 0) return;
+    if (shadow) {
+      ctx.save();
+      const elevation = shadow === 'raised'
+        ? 'drop-shadow(0px 6px 6px rgba(24, 39, 29, .18)) drop-shadow(0px 18px 23px rgba(24, 39, 29, .13))'
+        : 'drop-shadow(0px 3px 4px rgba(24, 39, 29, .08)) drop-shadow(0px 14px 22px rgba(24, 39, 29, .09))';
+      ctx.filter = ctx.filter === 'none' ? elevation : `${ctx.filter} ${elevation}`;
+      rect(b, fill);
+      ctx.restore();
+    } else {
+      rect(b, fill);
+    }
+    if (border) rect(b, null, border, 2);
+  }
+
+  function disc(x, y, radius, color, outline = 0) {
+    if (radius <= 0) return;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, 2 * Math.PI);
+    if (outline) { ctx.strokeStyle = color; ctx.lineWidth = outline; ctx.stroke(); }
+    else { ctx.fillStyle = color; ctx.fill(); }
+  }
+
+  function setType({ size = 128, weight = 600, family = sans, tracking = -.03 } = {}) {
+    ctx.font = `${weight} ${size}px ${family}`;
+    ctx.letterSpacing = `${size * tracking}px`;
+    ctx.fontKerning = 'normal';
+  }
+
+  function measure(value, font) {
+    ctx.save();
+    setType(font);
+    const metrics = ctx.measureText(value);
+    ctx.restore();
+    return metrics;
+  }
+
+  function measureRow(items, font, gap) {
+    const widths = items.map((word) => measure(word, font).width);
+    const total = widths.reduce((sum, width) => sum + width, 0) + gap * (items.length - 1);
+    let x = X - total / 2;
+    return items.map((word, i) => {
+      const w = widths[i];
+      const center = x + w / 2;
+      x += w + gap;
+      return { word, x: center, w };
+    });
+  }
+
+  function measureGlyphs(word, font) {
+    ctx.save();
+    setType(font);
+    const start = X - ctx.measureText(word).width / 2;
+    let prefix = '';
+    const glyphs = Array.from(word, (char) => {
+      const w = ctx.measureText(char).width;
+      prefix += char;
+      // Subtract this glyph's advance to retain the kerning from the preceding glyph.
+      const x = start + ctx.measureText(prefix).width - w / 2;
+      return { char, x, w };
+    });
+    ctx.restore();
+    return glyphs;
+  }
+
+  function text(value, x, y, { color = ink, sx = 1, sy = sx, op = 1, align = 'center', baseline = 'middle', glow = 0, ...font } = {}) {
+    if (op <= 0.01) return;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(sx, sy);
+    ctx.globalAlpha = op;
+    setType(font);
+    if (glow > 0) {
+      ctx.shadowColor = 'rgba(38, 205, 111, .64)';
+      ctx.shadowBlur = glow;
+    }
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.textBaseline = baseline;
+    ctx.fillText(value, 0, 0);
+    ctx.restore();
+  }
+
+  function checkmark(x, y, size, color = surface) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(x - size * .43, y);
+    ctx.lineTo(x - size * .12, y + size * .3);
+    ctx.lineTo(x + size * .46, y - size * .32);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = size * .13;
+    ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function windowCard(b, title, { fill = surface, chrome = 1 } = {}) {
+    card(b, fill, { border: null });
+    ctx.save();
+    ctx.globalAlpha *= chrome;
+    ctx.beginPath();
+    ctx.roundRect(b.x, b.y, b.w, b.h, b.r);
+    ctx.clip();
+    rect({ x: b.x, y: b.y, w: b.w, h: 72 }, '#f9faf8');
+    rect({ x: b.x, y: b.y + 72, w: b.w, h: 1 }, line);
+    ['#d38c83', '#d9b375', '#85ae8e'].forEach((color, i) => disc(b.x + 28 + 22 * i, b.y + 36, 6, color));
+    text(title, b.x + b.w / 2, b.y + 37, { size: 31, weight: 500, color: mute });
+    ctx.restore();
+    rect(b, null, line, 1);
+  }
+
+  function previewCard(b, title, label, appearance) {
+    windowCard(b, title, appearance);
+    ctx.save();
+    ctx.globalAlpha *= appearance?.chrome ?? 1;
+    const content = { x: b.x + 28, y: b.y + 99, w: b.w - 56, h: b.h - 127, r: 17 };
+    rect(content, accentSoft, '#d1e8d7');
+    text(label, b.x + b.w / 2, content.y + content.h / 2, { size: 54 });
+    ctx.restore();
+  }
+
+  function pointer(x, y, s = 1, op = 1) {
+    if (op <= 0.01) return;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    ctx.globalAlpha = op;
+    ctx.shadowColor = 'rgba(0,0,0,0.22)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 4;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, 36);
+    ctx.lineTo(10, 27);
+    ctx.lineTo(24, 30);
+    ctx.closePath();
+    ctx.fillStyle = ink;
+    ctx.fill();
+    ctx.strokeStyle = surface;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  const box = (x, y, w, h = w, op = 1) => ({ x, y, w, h, op });
+  const btnFrom = { x: 1060, y: 654, w: 300, h: 102, r: 51 };
+  const panelTo = { x: 460, y: 218, w: 1000, h: 610, r: 28 };
+  const tiles = [
+    { x: 260, y: 340, w: 360, h: 360, r: 26 },
+    { x: 750, y: 210, w: 420, h: 460, r: 26 },
+    { x: 1290, y: 420, w: 370, h: 340, r: 26 },
+  ];
+  const cameraBox = tiles[2];
+  const HAND = [{ t: 0, x: 850, y: 565 }, { t: 0.45, x: 1248, y: 712 }, { t: 1.05, x: 1370, y: 820 }];
+
+  function drawTiles(active, matrix = [1, 0, 0, 1, 0, 0], neighborOpacity = 1) {
+    ctx.save();
+    ctx.transform(...matrix);
+    tiles.forEach((tile, i) => {
+      const isHero = tile === active;
+      if (!isHero && neighborOpacity === 0) return;
+      ctx.globalAlpha = isHero ? 1 : neighborOpacity;
+      card(tile, surface, { border: isHero ? '#8dbb9b' : line });
+      text(['Draft', 'Edit', 'Preview'][i], tile.x + 32, tile.y + 55, { size: 32, align: 'left' });
+      const body = { x: tile.x + 28, y: tile.y + 96, w: tile.w - 56, h: tile.h - 124, r: 16 };
+      rect(body, isHero ? accentSoft : '#f2f4f2');
+      if (isHero) {
+        const cx = body.x + body.w / 2, cy = body.y + body.h / 2;
+        disc(cx, cy, 36, accent);
+        checkmark(cx, cy, 34);
+      }
+    });
+    ctx.restore();
+  }
+
+  const demos = {
+    morphRect: { group: 'Carries', dur: 1.8, shots: [0.16, 0.49, 0.59, 0.68, 0.85, 1.48], note: 'Front-loaded morph from clicked pill into an elevated studio card.', render(t, s) {
+      const hand = M.cursor(t, HAND, [0.46]);
+      const clicked = M.press(t, 0.46, { depth: 0.08, decay: 14, omega: 32 });
+      const b = M.morphRect(t, 0.56, 1.18, btnFrom, panelTo, { curve: 'expoOut' });
+      const pressScale = M.lerp(clicked.s, 1, b.k);
+      const w = b.w * pressScale, h = b.h * pressScale;
+      const frame = { x: b.cx - w / 2, y: b.cy - h / 2, w, h, r: b.r };
+      s.track('window', box(b.cx, b.cy, w, h));
+      s.track('hand', [hand.x, hand.y]);
+      s.paint(() => {
+        const face = clicked.active ? accent : ink;
+        const porcelain = 100 * M.sstep(.09, .35, b.k);
+        const fill = `color-mix(in srgb, ${face}, ${surface} ${porcelain}%)`;
+        if (b.k < .2) {
+          card(frame, fill, { border: null });
+          text('Generate', b.cx, b.cy, { size: 38 * pressScale, color: surface, op: 1 - M.sstep(.05, .2, b.k) });
+        } else {
+          previewCard(frame, 'Draft', 'Draft ready', { fill, chrome: M.sstep(.17, .43, b.k) });
+        }
+        pointer(hand.x, hand.y, hand.s, 1 - M.sstep(0.95, 1.15, t));
+      });
+    } },
+
+    zoomThrough: { group: 'Carries', dur: 1.65, shots: [0.16, .58, .71, .79, .90, 1.42], note: 'Push exponentially into an active detail tile until it owns the stage.', render(t, s) {
+      const padded = { x: cameraBox.x - 26, y: cameraBox.y - 26, w: cameraBox.w + 52, h: cameraBox.h + 52 };
+      const b = M.zoomThrough(t, 0.2, 1.32, padded, { curve: 'expoInOut', fit: 'contain' });
+      const cx = (cameraBox.x + cameraBox.w / 2) * b.s + b.tx;
+      const cy = (cameraBox.y + cameraBox.h / 2) * b.s + b.ty;
+      s.track('detail', box(cx, cy, cameraBox.w * b.s, cameraBox.h * b.s));
+      s.paint(() => drawTiles(cameraBox, b.matrix, 1 - M.sstep(.4, .85, b.k)));
+    } },
+
+    iris: { group: 'Carries', dur: 1.5, shots: [.13, .19, .24, .31, .44, 1.25], note: 'Circular reveal opening sharply from the contact coordinate.', render(t, s) {
+      const a = M.iris(t, 0.16, 1.2, 680, 560, { curve: 'expoOut', r0: 32 });
+      s.track('aperture', box(a.cx, a.cy, 2 * a.r));
+      s.paint(() => {
+        const wash = ctx.createRadialGradient(a.cx, a.cy, 0, a.cx, a.cy, a.r);
+        wash.addColorStop(0, '#dfefe3');
+        wash.addColorStop(1, '#edf5ee');
+        disc(a.cx, a.cy, a.r, wash);
+        ctx.save();
+        ctx.clip();
+        if (a.k > .03) text('Live stage.', X, Y, { size: 190 });
+        ctx.restore();
+        disc(a.cx, a.cy, a.r, '#a3c4ac', 2);
+        if (a.k < .1) disc(a.cx, a.cy, 11, accent);
+      });
+    } },
+
+    hop: { group: 'Carries', dur: 1.45, shots: [.16, .48, .57, .66, .78, 1.19], note: 'Parabolic arc hop moving a pill cleanly into a new slot.', render(t, s) {
+      const p = M.hop(t, 0.2, 1.1, { x: 480, y: 660 }, { x: 1440, y: 400 }, { height: 240, curve: 'expoInOut' });
+      s.track('token', [p.x, p.y]);
+      s.paint(() => {
+        card({ x: 340, y: 605, w: 280, h: 110, r: 30 }, slate, { shadow: false });
+        card({ x: 1300, y: 345, w: 280, h: 110, r: 30 }, slate, { shadow: false });
+        card({ x: p.x - 115, y: p.y - 38, w: 230, h: 76, r: 38 }, accent, { border: null });
+        text('Ready', p.x, p.y, { size: 36, color: surface });
+      });
+    } },
+
+    gather: { group: 'Carries', dur: 1.75, note: 'Gather scattered pieces along arcs into the brand lockup.', render(t, s) {
+      const pieces = [[310, 690], [560, 770], [830, 810], [1110, 790], [1360, 720], [1580, 610]];
+      pieces.forEach(([x, y], i) => {
+        const p = M.gather(t, 0.14, 1.25, i, pieces.length, { x, y }, { x: 660 + i * 120, y: 500 }, { arc: 220, stagger: 0.05 });
+        s.track(`piece ${i + 1}`, box(p.x, p.y, 96));
+        s.paint(() => {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          card({ x: -48, y: -48, w: 96, h: 96, r: 22 }, i === 0 ? accent : surface, { border: i === 0 ? null : line });
+          disc(0, 0, 13, i === 0 ? surface : '#a3b8a7');
+          ctx.restore();
+        });
+      });
+    } },
+
+    ribbon: { group: 'Carries', dur: 1.7, shots: [.12, .32, .43, .64, .99, 1.51], note: 'Elastic belt shifting step by step across items.', render(t, s) {
+      const p = M.ribbon(t, [0.22, 0.85], { dur: 0.32, amp: 28 });
+      const labels = ['Speak', 'Edit', 'Continue', 'Ship'];
+      const center = X + (1 - p.shift) * 260 + p.wobble;
+      s.track('ribbon', [center, Y]);
+      s.paint(() => {
+        labels.forEach((word, i) => {
+          const cx = center + (i - 1.5) * 310;
+          ctx.save();
+          ctx.translate(cx, Y);
+          ctx.rotate(p.rot);
+          ctx.scale(p.sx, p.sy);
+          card({ x: -126, y: -70, w: 252, h: 140, r: 24 }, i === p.index ? ink : surface);
+          text(word, p.textDx * 0.25, 0, { size: 42, color: i === p.index ? surface : ink });
+          ctx.restore();
+        });
+      });
+    } },
+
+    seal: { group: 'Carries', dur: 1.5, shots: [.15, .27, .37, .49, .67, 1.24], note: 'Rotate and seat a closing emblem cleanly onto its mark.', render(t, s) {
+      const p = M.seal(t, 0.18, 1.15, { r: 240, turns: 0.75, curve: 'expoOut' });
+      s.track('seal', box(X, Y, 2 * p.r));
+      s.paint(() => {
+        disc(X, Y, 260, '#e9eee9');
+        disc(X, Y, 260, '#c6d2c9', 3);
+        if (!p.r) return;
+        card({ x: X - p.r, y: Y - p.r, w: 2 * p.r, h: 2 * p.r, r: p.r }, accent, { border: null });
+        ctx.save();
+        ctx.translate(X, Y);
+        ctx.rotate(p.rot + Math.PI / 2);
+        ctx.strokeStyle = surface;
+        ctx.lineWidth = p.r * .055;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 4; i++) {
+          const dx = Math.cos(i * Math.PI / 4) * p.r * .46;
+          const dy = Math.sin(i * Math.PI / 4) * p.r * .46;
+          ctx.beginPath();
+          ctx.moveTo(-dx, -dy);
+          ctx.lineTo(dx, dy);
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+    } },
+
+    impactSplit: { group: 'Carries', dur: 1.65, shots: [.17, .32, .43, .63, .92, 1.40], note: 'Surrounding cards part cleanly from an impact hit then settle.', render(t, s) {
+      const cols = [-420, -210, 0, 210, 420];
+      cols.forEach((dx, i) => {
+        const p = M.impactSplit(t, 0.28, X + dx, X, { spread: 130, bounce: 42 });
+        s.track(`card ${i + 1}`, box(X + dx + p.dx, Y + p.dy, 160, 220));
+        s.paint(() => {
+          ctx.save();
+          ctx.translate(X + dx + p.dx, Y + p.dy);
+          ctx.rotate(p.rot);
+          card({ x: -78, y: -110, w: 156, h: 220, r: 22 }, i === 2 ? ink : surface, { border: i === 2 ? null : line });
+          if (i === 2) disc(0, 0, 18, '#85dfa6');
+          ctx.restore();
+        });
+      });
+    } },
+
+    popIn: { group: 'UI & Entrances', dur: 1.35, shots: [.24, .28, .33, .38, .48, .72], note: 'Fast snappy spring scale-in with subtle vertical rise.', render(t, s) {
+      const p = M.popIn(t, 0.2, { omega: 24, zeta: 0.65, rise: 54, s0: 0.90, ds: 0.10 });
+      s.track('panel', box(X, Y + p.dy, 720 * p.s, 420 * p.s, p.op));
+      s.paint(() => {
+        if (p.op <= 0.01) return;
+        ctx.save();
+        ctx.globalAlpha = p.op;
+        const w = 720 * p.s, h = 420 * p.s;
+        previewCard({ x: X - w / 2, y: Y + p.dy - h / 2, w, h, r: 28 }, 'New draft', 'Start writing');
+        ctx.restore();
+      });
+    } },
+
+    liftOut: { group: 'UI & Entrances', dur: 1.15, shots: [.15, .30, .38, .45, .49, .54], note: 'Outgoing frame rises cleanly through gentle defocus.', render(t, s) {
+      const p = M.liftOut(t, 0.25, { dur: 0.4, dist: 140, blur: 10 });
+      s.track('outgoing', box(X, Y + p.dy, 720 * p.s, 400 * p.s, p.op));
+      s.paint(() => {
+        if (p.op <= 0.01) return;
+        ctx.save();
+        ctx.globalAlpha = p.op;
+        if (p.blur > 0.2) ctx.filter = `blur(${p.blur}px)`;
+        const w = 720 * p.s, h = 400 * p.s;
+        previewCard({ x: X - w / 2, y: Y + p.dy - h / 2, w, h, r: 26 }, 'History', 'Previous draft');
+        ctx.restore();
+      });
+    } },
+
+    flyThrough: { group: 'UI & Entrances', dur: 1.65, shots: [.25, .31, .51, 1.10, 1.16, 1.22], note: 'Cards enter from right, settle flat, and sweep out blurred.', render(t, s) {
+      const p = M.flyThrough(t, 0.18, 0.85, { from: 760, exit: -850, omega: 20 });
+      s.track('screen', box(X + p.x, Y, 860 * p.s, 520 * p.s, p.op));
+      s.paint(() => {
+        if (!p.visible) return;
+        ctx.save();
+        ctx.globalAlpha = p.op;
+        if (p.blur > 0.3) ctx.filter = `blur(${p.blur}px)`;
+        const w = 860 * p.s, h = 520 * p.s;
+        previewCard({ x: X + p.x - w / 2, y: Y - h / 2, w, h, r: 26 }, 'Review', 'Frame preview');
+        ctx.restore();
+      });
+    } },
+
+    typeOn: { group: 'Typography', dur: 1.5, shots: [.17, .34, .54, .74, .93, 1.15], note: 'Live dictation character stream with active accent cursor.', render(t, s) {
+      const p = M.typeOn(t, .15, 'Keep the download button.', { cps: 27 });
+      const font = { size: 74, weight: 500, tracking: -.025 };
+      const left = 414, y = 561;
+      const caretX = left + measure(p.str, font).width + (p.str ? 11 : 0);
+      s.track('caret', [caretX, y]);
+      s.paint(() => {
+        windowCard({ x: 346, y: 345, w: 1228, h: 390, r: 28 }, 'Dictation');
+        rect({ x: left - 22, y: y - 72, w: 1136, h: 144, r: 16 }, '#f8faf8', '#e0e8e1', 2);
+        text(p.str, left, y, { ...font, align: 'left' });
+        if (p.caret) rect({ x: caretX, y: y - 43, w: 5, h: 86, r: 2.5 }, accent);
+      });
+    } },
+
+    tick: { group: 'UI & Entrances', dur: 1.3, shots: [.15, .24, .39, .55, .83, 1.16], note: 'Checklist badge snaps to verified state cleanly on beat.', render(t, s) {
+      [0.2, 0.5, 0.8].forEach((at, i) => {
+        const p = M.tick(t, at, { omega: 30, zeta: 0.55 });
+        const y = 360 + i * 165;
+        s.track(`row ${i + 1}`, box(X, y, 760, 110 * p.s));
+        s.paint(() => {
+          card({ x: 540, y: y - 54, w: 840, h: 108, r: 22 }, surface);
+          const sz = 46 * p.s;
+          disc(618, y, sz / 2, p.on ? accent : slate);
+          if (p.on) checkmark(618, y, sz * .52);
+          text(['Real-time dictation', 'Inline keyboard fix', 'Keep drafting'][i], 680, y, { size: 36, align: 'left', weight: 600 });
+        });
+      });
+    } },
+
+    wordRise: { group: 'Typography', dur: 1.5, shots: [.18, .32, .46, .60, .71, 1.22], note: 'Headline words stagger cleanly above baseline.', render(t, s) {
+      const font = { size: 116, weight: 600 };
+      measureRow(['Motion', 'is', 'the', 'material.'], font, 30).forEach(({ word, x, w }, i) => {
+        const pose = M.wordRise(t, .1 + i * .15, { dist: 128, omega: 23 });
+        const y = Y + pose.y;
+        s.track(word, box(x, y, w * pose.s, font.size * pose.s, pose.op));
+        s.paint(() => text(word, x, y, { ...font, sx: pose.s, op: pose.op, color: i === 3 ? accent : ink }));
+      });
+    } },
+
+    maskRise: { group: 'Typography', dur: 1.45, shots: [.24, .33, .43, .54, .65, 1.18], note: 'Masked baseline reveal with subtle overshoot.', render(t, s) {
+      const font = { size: 142, weight: 600 };
+      measureRow(['Fast', 'clean', 'edits'], font, 38).forEach(({ word, x, w }, i) => {
+        const p = M.maskRise(t, 0.14, i, { stagger: 0.14 });
+        const y = Y + p.y * 170;
+        s.track(word, box(x, y, w, font.size, Number(p.visible)));
+        s.paint(() => {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, Y - 132, W, 200);
+          ctx.clip();
+          text(word, x, y, { ...font, color: i === 2 ? accent : ink, op: Number(p.visible) });
+          ctx.restore();
+        });
+      });
+    } },
+
+    letterDrop: { group: 'Typography', dur: 1.4, shots: [.17, .26, .34, .44, .56, 1.13], note: 'Glyphs land with velocity-driven squash on settle.', render(t, s) {
+      const font = { family: serif, weight: 600, size: 220, tracking: 0 };
+      measureGlyphs('cinema', font).forEach(({ char, x, w }, i) => {
+        const pose = M.letterDrop(t, .09, i, { stagger: .07, dist: -210, max: .17, widen: .22 });
+        const y = Y + 55 + pose.y;
+        s.track(`glyph ${i + 1}`, box(x, y, w * pose.sx, font.size * pose.sy, pose.op));
+        s.paint(() => text(char, x, y, { ...font, baseline: 'alphabetic', sx: pose.sx, sy: pose.sy, op: pose.op }));
+      });
+    } },
+
+    titleFlip: { group: 'Typography', dur: 1.85, shots: [.025, .32, .605, .94, 1.185, 1.64], note: 'Rhythmic title cuts anchored over persistent UI chrome.', render(t, s) {
+      const beats = [[0, 'Speak', ink, surface], [.58, 'Edit', surface, '#272c29'], [1.16, 'Continue', '#134e30', accentSoft]];
+      const pose = M.titleFlip(t, beats, { dur: .27, rise: 124, scale: .84 });
+      const font = { size: 222, weight: 600 };
+      const y = 432 + pose.y;
+      s.track(pose.word, box(X, y, measure(pose.word, font).width * pose.s, font.size * pose.s, pose.op));
+      s.paint(() => {
+        card({ x: 285, y: 192, w: 1350, h: 478, r: 30 }, pose.ground);
+        text(pose.word, X, y, { ...font, sx: pose.s, color: pose.ink });
+        card({ x: 566, y: 724, w: 788, h: 112, r: 29 });
+        beats.forEach(([, label], i) => {
+          const cx = 704 + i * 256;
+          if (i === pose.i) rect({ x: cx - 106, y: 746, w: 212, h: 68, r: 18 }, accentSoft);
+          text(label, cx, 780, { size: 34, color: i === pose.i ? '#134e30' : mute });
+        });
+      });
+    } },
+
+    staccato: { group: 'Typography', dur: 1.4, shots: [.06, .25, .44, .63, .83, 1.12], note: 'Rapid beat-locked word cuts for high-energy climaxes.', render(t, s) {
+      const beats = [[0, 'One'], [.2, 'Two'], [.4, 'Three'], [.6, 'Four'], [.8, 'Ready'], [1, 'Now']];
+      const p = M.staccato(t, beats);
+      const font = { size: 204 + p.i * 11, weight: 600 };
+      s.track('word', box(X, Y, measure(p.word, font).width, font.size));
+      s.paint(() => {
+        text(p.word, X, Y, { ...font, color: p.i === beats.length - 1 ? accent : ink });
+        beats.forEach((_, i) => {
+          const x = X + (i - 2.5) * 48;
+          rect({ x: x - 16, y: 712, w: 32, h: 7, r: 3.5 }, i === p.i ? accent : '#c5d1c7');
+        });
+      });
+    } },
+
+    heatType: { group: 'Typography', dur: 1.75, shots: [.26, .46, .66, .86, 1.05, 1.67], note: 'New characters ignite in brand accent then cool to ink.', render(t, s) {
+      const phrase = 'Fresh words cool';
+      const font = { size: 136, weight: 500, tracking: -.026 };
+      const glyphs = measureGlyphs(phrase, font);
+      const pose = M.heatType(t, .08, phrase, { cps: 18, rise: 54, cool: .44 });
+      pose.glyphs.forEach(({ char, i, dy, ink: cooled }) => {
+        if (char === ' ') return;
+        const { x, w } = glyphs[i];
+        const y = Y + 44 + dy;
+        s.track(`glyph ${i + 1}`, box(x, y, w, font.size));
+        const rgb = [17, 167, 89].map((channel, i) => Math.round(M.lerp(channel, [24, 24, 27][i], cooled)));
+        s.paint(() => text(char, x, y, { ...font, baseline: 'alphabetic', color: `rgb(${rgb.join(' ')})`, glow: 24 * (1 - cooled) }));
+      });
+    } },
+
+    bracketSwap: { group: 'Typography', dur: 1.6, shots: [.16, .52, .58, .78, 1.10, 1.47], note: 'Focus rectangle tracks dynamic word widths smoothly.', render(t, s) {
+      const words = ['Draft', 'Completed', 'Ship'];
+      const font = { size: 108, weight: 600 };
+      const widths = words.map((word) => measure(word, font).width);
+      const p = M.bracketSwap(t, [0, .5, 1.05].map((at, i) => [at, widths[i]]));
+      const w = p.w + 114;
+      const label = widths[p.i] > w - 80 ? words[p.i - 1] : words[p.i];
+      s.track('bracket', box(X, Y, w, 198));
+      s.paint(() => {
+        card({ x: X - w / 2, y: Y - 99, w, h: 198, r: 31 }, accentSoft, { border: '#8fbba0' });
+        text(label, X, Y, font);
+      });
+    } },
+
+    opCamera: { group: 'Camera', dur: 1.85, shots: [.12, .48, .69, .96, 1.24, 1.64], note: 'An operated push tracks three planes at distinct parallax speeds.', render(t, s) {
+      const cam = OM.opCamera(t, [
+        { t: .12, x: 819, y: 496, zoom: .88, rot: .018 },
+        { t: .96, x: 1108, y: 548, zoom: 1.19, rot: -.028 },
+        { t: 1.64, x: 935, y: 534, zoom: 1.02, rot: 0 },
+      ]);
+      const planes = [
+        ['far', .45, () => {
+          ctx.filter = 'blur(4px)';
+          disc(474, 529, 172, '#dbe5dc');
+          disc(1382, 437, 208, '#e5ebe3');
+          disc(1354, 715, 118, '#e4e9e2');
+          ctx.filter = 'none';
+          for (const [x, y] of [[323, 730], [1475, 294], [561, 242]]) {
+            rect({ x: x - 16, y: y - 1, w: 32, h: 2 }, '#9fb0a2');
+            rect({ x: x - 1, y: y - 16, w: 2, h: 32 }, '#9fb0a2');
+          }
+        }],
+        ['focus', 1.0, () => {
+          const frame = { x: 566, y: 271, w: 788, h: 501, r: 28 };
+          windowCard(frame, 'Studio');
+          rect({ x: 602, y: 374, w: 716, h: 350, r: 22 }, accentSoft, '#cde5d4');
+          disc(X, 473, 37, accent);
+          checkmark(X, 473, 35);
+          text('Depth preview', X, 560, { size: 64, color: '#153b26' });
+          text('Camera pass', X, 628, { size: 33, weight: 500, color: '#3f6550' });
+        }],
+        ['near', 1.45, () => {
+          const font = { size: 36, weight: 600 };
+          for (const [label, x, y, color] of [['springs', 640, 294, accent], ['carry', 1390, 646, '#b57b48'], ['shutter', 1075, 805, '#647287']]) {
+            const w = measure(label, font).width + 97;
+            card({ x: x - w / 2, y: y - 42, w, h: 84, r: 42 }, surface, { shadow: 'raised' });
+            disc(x - w / 2 + 34, y, 8, color);
+            text(label, x + 11, y, font);
+          }
+        }],
+      ];
+      for (const [name, depth, paint] of planes) {
+        // M.view takes distance from the focus plane; convert the desired parallax multiplier.
+        const matrix = M.view(cam, { depth: 1 / depth - 1 });
+        s.track(name, M.project(matrix, X, Y));
+        s.paint(() => {
+          ctx.save();
+          ctx.transform(...matrix);
+          paint();
+          ctx.restore();
+        });
+      }
+    } },
+
+    operator: { group: 'Camera', dur: 2.4, shots: [.08, .48, .85, 1.35, 1.75, 2.24], note: 'Deterministic beat-chasing operator with framing, hard reading lock and impact recoil.', render(t, s) {
+      const op = OM.operator([
+        { t: 0.0, dur: 0.72, box: [180, 310, 440, 300], margin: 0.22, mode: 'chase' },
+        { t: 0.72, dur: 0.92, box: [710, 295, 500, 330], margin: 0.20, mode: 'read', settle: 0.30 },
+        { t: 1.64, dur: 0.76, box: [1300, 310, 440, 300], margin: 0.20, mode: 'impact', hitAt: 1.76, amp: 28, decay: 10 },
+      ], { W, H, floatAmp: 2.0 });
+      const cam = op.at(t);
+      const planes = [
+        ['far', .45, () => {
+          ctx.filter = 'blur(4px)';
+          disc(420, 480, 160, '#dbe5dc');
+          disc(1420, 460, 190, '#e5ebe3');
+          ctx.filter = 'none';
+          for (const [x, y] of [[240, 220], [960, 180], [1640, 740]]) {
+            rect({ x: x - 16, y: y - 1, w: 32, h: 2 }, '#9fb0a2');
+            rect({ x: x - 1, y: y - 16, w: 2, h: 32 }, '#9fb0a2');
+          }
+        }],
+        ['focus', 1.0, () => {
+          windowCard({ x: 180, y: 310, w: 440, h: 300, r: 24 }, 'Beat 1');
+          text('Chase', 400, 485, { size: 52, color: ink });
+          card({ x: 710, y: 295, w: 500, h: 330, r: 26 }, accentSoft, { border: '#9fd0b0' });
+          disc(960, 402, 28, accent);
+          checkmark(960, 402, 28);
+          text(cam.reading ? 'READ LOCKED' : 'Settling', 960, 495, { size: 44, color: '#153b26' });
+          card({ x: 1300, y: 310, w: 440, h: 300, r: 24 }, ink, { border: null });
+          text('Impact', 1520, 460, { size: 52, color: surface });
+        }],
+        ['near', 1.35, () => {
+          const pill = cam.reading ? 'speed = 0' : `v = ${Math.round(cam.speed)}`;
+          card({ x: 820, y: 740, w: 280, h: 64, r: 32 }, surface, { shadow: 'raised' });
+          disc(860, 772, 8, cam.reading ? accent : '#b57b48');
+          text(pill, 976, 772, { size: 28, weight: 600 });
+        }],
+      ];
+      for (const [name, depth, paint] of planes) {
+        const matrix = op.view(t, 1 / depth - 1);
+        s.track(name, M.project(matrix, X, Y));
+        s.paint(() => {
+          ctx.save();
+          ctx.transform(...matrix);
+          paint();
+          ctx.restore();
+        });
+      }
+    } },
+
+    shake: { group: 'Camera', dur: 1.25, shots: [.29, .337, .37, .407, .46, .94], note: 'Tight damped contact recoil anchoring a physical landing.', render(t, s) {
+      const p = M.shake(t, 0.32, { amp: 64, decay: 11, freq: 14 });
+      s.track('target', box(X + p.x, Y + p.y, 508, 296));
+      s.paint(() => {
+        ctx.save();
+        ctx.translate(X + p.x, Y + p.y);
+        ctx.rotate(p.rot);
+        card({ x: -254, y: -148, w: 508, h: 296, r: 36 }, ink, { border: null });
+        disc(0, -56, 22, '#85dfa6');
+        checkmark(0, -56, 25, '#18281e');
+        text('Landed', 0, 48, { size: 75, color: surface });
+        ctx.restore();
+      });
+    } },
+
+    whip: { group: 'Camera', dur: 1.15, shots: [.20, .427, .452, .476, .501, .78], note: 'Fast horizontal handoff with speed-proportional motion blur.', render(t, s) {
+      const stride = 1280;
+      const w = M.whip(t, .25, .45, -stride);
+      const wNext = M.whip(t + 1 / 60, .25, .45, -stride);
+      const dx = w.d;
+      const speed = Math.abs(wNext.d - dx);
+      const blur = Math.min(14, speed * 0.04);
+      s.track('outgoing', box(X + dx, Y, 590, 326));
+      s.track('incoming', box(X + dx + stride, Y, 590, 326));
+      s.paint(() => {
+        ctx.save();
+        if (blur > 0.3) ctx.filter = `blur(${blur}px)`;
+        [['Draft', slate], ['Preview', accentSoft]].forEach(([label, fill], i) => {
+          const x = X + dx + i * stride;
+          card({ x: x - 295, y: Y - 163, w: 590, h: 326, r: 31 }, fill);
+          text(label, x, Y, { size: 82, op: M.sstep(77, 155, Math.min(x, W - x)) });
+        });
+        ctx.restore();
+      });
+    } },
+
+    drift: { group: 'Camera', dur: 1.5, note: 'Subtle linear push-in during calm narrative showcase.', render(t, s) {
+      const scale = M.drift(t, 0.1, 1.4, 0.12);
+      s.track('frame', box(X, Y, 860 * scale, 500 * scale));
+      s.paint(() => {
+        const w = 860 * scale, h = 500 * scale;
+        previewCard({ x: X - w / 2, y: Y - h / 2, w, h, r: 28 }, 'Playback', 'Slow hold');
+      });
+    } },
+
+    cornerChase: { group: 'Camera', dur: 1.65, note: 'Four corner brackets spring cleanly across UI targets.', render(t, s) {
+      const points = M.cornerChase(t, [[0, tiles[0]], [0.38, tiles[1]], [1.0, tiles[2]]], { pad: 24 });
+      points.forEach(([x, y], i) => s.track(`corner ${i + 1}`, box(x, y, 60)));
+      s.paint(() => {
+        drawTiles(null);
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 8;
+        points.forEach(([x, y], i) => {
+          ctx.beginPath();
+          ctx.moveTo(x, y + (i < 2 ? 48 : -48));
+          ctx.lineTo(x, y);
+          ctx.lineTo(x + (i % 2 ? -48 : 48), y);
+          ctx.stroke();
+        });
+      });
+    } },
+
+    press: { group: 'Contact & Light', dur: 1.25, shots: [.12, .36, .46, .52, .61, .89], note: 'Crisp tactile key/button press synced to pointer click.', render(t, s) {
+      const h = M.cursor(t, [{ t: 0, x: 760, y: 420 }, { t: 0.35, x: 960, y: 552 }, { t: 1.0, x: 960, y: 552 }], [0.42]);
+      const p = M.press(t, 0.42, { depth: 0.14, decay: 12, omega: 30 });
+      s.track('key', box(X, Y, 360 * p.s, 140 * p.s));
+      s.track('hand', [h.x, h.y]);
+      s.paint(() => {
+        const w = 360 * p.s, hh = 140 * p.s;
+        const key = { x: X - w / 2, y: Y - hh / 2, w, h: hh, r: 25 };
+        card({ ...key, y: key.y + (p.active ? 7 : 13) }, p.active ? '#333b36' : '#cbd3cc', { border: null });
+        card(key, p.active ? ink : surface, { shadow: false, border: p.active ? '#494f4b' : line });
+        text('Right Alt', X, Y, { size: 46 * p.s, color: p.active ? surface : ink });
+        pointer(h.x, h.y, h.s);
+      });
+    } },
+
+    glowPress: { group: 'Contact & Light', dur: 1.3, shots: [.14, .285, .39, .62, .86, 1.22], note: 'Contact lights the studio control and radiates a localized halo.', render(t, s) {
+      const p = M.glowPress(t, .24, { attack: .14, hold: .30, release: .35, scale: .82, residue: .035 });
+      const r = 153 * p.s;
+      s.track('button', box(X, Y, 2 * r));
+      if (p.haloOp > 0.01) s.track('halo', box(X, Y, 2 * r * p.halo, 2 * r * p.halo, p.haloOp));
+      s.paint(() => {
+        if (p.haloOp > 0.01) {
+          const halo = ctx.createRadialGradient(X, Y, r * .66, X, Y, r * p.halo);
+          halo.addColorStop(0, `rgba(21, 128, 61, ${p.haloOp * .44})`);
+          halo.addColorStop(.20, `rgba(53, 157, 91, ${p.haloOp * .33})`);
+          halo.addColorStop(.53, `rgba(133, 172, 145, ${p.haloOp * .21})`);
+          halo.addColorStop(.83, `rgba(173, 185, 174, ${p.haloOp * .06})`);
+          halo.addColorStop(1, 'rgba(173, 185, 174, 0)');
+          disc(X, Y, r * p.halo, halo);
+        }
+        card({ x: X - r - 5, y: Y - r + 5, w: (r + 5) * 2, h: (r + 5) * 2, r: r + 5 }, '#141714', { border: null });
+        disc(X, Y, r, ink);
+        ctx.save();
+        ctx.globalAlpha = p.lit;
+        disc(X, Y, r, accent);
+        ctx.restore();
+        disc(X, Y, r - 10, `rgba(251, 222, 159, ${p.lit * .66})`, 3);
+        disc(X, Y, r - 5, 'rgba(255, 255, 255, .14)', 2);
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(X - r * .23, Y + r * .08);
+        ctx.lineTo(X, Y - r * .16);
+        ctx.lineTo(X + r * .23, Y + r * .08);
+        ctx.strokeStyle = surface;
+        ctx.lineWidth = 10 * p.s;
+        ctx.lineCap = ctx.lineJoin = 'round';
+        ctx.stroke();
+        ctx.restore();
+      });
+    } },
+
+    squash: { group: 'Contact & Light', dur: 1.4, shots: [.14, .40, .55, .65, .79, 1.18], note: 'Velocity-proportional stretch and squash along motion tangent.', render(t, s) {
+      const vx = t > 0.2 && t < 1.0 ? 850 * Math.sin(Math.PI * (t - 0.2) / 0.8) : 0;
+      const x = 440 + 1040 * M.tween(t, 0.2, 1.0, 'expoInOut');
+      const sq = M.squash(vx, 0);
+      s.track('capsule', box(x, Y, 220 * sq.sx, 110 * sq.sy));
+      s.paint(() => {
+        rect({ x: 440, y: Y - 3, w: 1040, h: 6, r: 3 }, '#d8e2d9');
+        disc(440, Y, 15, '#a5bcab');
+        disc(1480, Y, 15, '#a5bcab');
+        card({ x: x - 110 * sq.sx, y: Y - 55 * sq.sy, w: 220 * sq.sx, h: 110 * sq.sy, r: 55 }, accent, { border: null });
+        disc(x, Y, 15 * sq.sy, '#d5f5df');
+      });
+    } },
+
+    ripple: { group: 'Contact & Light', dur: 1.5, shots: [.19, .37, .53, .70, .90, 1.16], note: 'Clean concentric studio rings radiating from touch point.', render(t, s) {
+      const pose = M.ripple(t, 0.14, { n: 3, stagger: 0.14, dur: 1.05, rMax: 520 });
+      pose.r.forEach((r, i) => {
+        const op = 1 - r / 520;
+        s.track(`ring ${i + 1}`, box(X, Y, 2 * r, 2 * r, op));
+        if (r > 0) s.paint(() => disc(X, Y, r, `rgba(21, 128, 61, ${op * .71})`, 6));
+      });
+      s.paint(() => disc(X, Y, 22, accent));
+    } },
+
+    lightField: { group: 'Contact & Light', dur: 1.6, shots: [.12, .20, .27, .40, .58, 1.38], note: 'Soft neutral + brand glow field warming the horizon behind a lockup.', render(t, s) {
+      const level = M.tween(t, 0.15, 1.35, 'expoOut');
+      const p = M.lightField(level, { r0: 460, r1: 480 });
+      s.track('horizon', [X, p.horizon]);
+      s.paint(() => {
+        ctx.save();
+        ctx.translate(p.cx, p.cy);
+        ctx.rotate(p.tilt);
+        ctx.scale(p.rx, p.ry);
+        const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+        ['rgba(21, 128, 61, 0.24)', 'rgba(220, 252, 231, 0.45)', 'rgba(246, 247, 245, 0)'].forEach((c, i) => glow.addColorStop([0, 0.48, 1][i], c));
+        disc(0, 0, 1, glow);
+        ctx.restore();
+        card({ x: X - 130, y: Y - 130, w: 260, h: 260, r: 32 }, surface);
+        disc(X, Y, 24, accent);
+      });
+    } },
+
+    sims: { group: 'Live Sims', dur: 2.2, shots: [.15, .55, .95, 1.35, 1.75, 2.05], note: 'Four 240 Hz live sims (magnet, follow, jelly, verlet) driven by one shared pointer hand.', render(t, s) {
+      const simCards = [
+        { x: 240, y: 140, w: 620, h: 330, t: 0, out: 2.3, name: 'magnet' },
+        { x: 1060, y: 140, w: 620, h: 330, t: 0, out: 2.3, name: 'follow' },
+        { x: 240, y: 580, w: 620, h: 330, t: 0, out: 2.3, name: 'jelly' },
+        { x: 1060, y: 580, w: 620, h: 330, t: 0, out: 2.3, name: 'verlet' },
+      ];
+      const hand = (u) => {
+        const p = M.cursor(u, [
+          { t: 0, x: 340, y: 260 },
+          { t: 0.45, x: 560, y: 310 },
+          { t: 0.95, x: 1380, y: 300 },
+          { t: 1.40, x: 540, y: 740 },
+          { t: 1.85, x: 1350, y: 730 },
+          { t: 2.20, x: 1520, y: 760 },
+        ], [0.45, 1.40]);
+        return [p.x, p.y];
+      };
+      if (!this._baked) {
+        this._baked = [
+          M.sim.magnet(simCards[0], hand, { B: { x: 310, y: 185 }, R: 220 }),
+          M.sim.follow(simCards[1], hand, { home: [310, 185], box: [60, 560, 70, 290], reach: [60, 620, 60, 340] }),
+          M.sim.jelly(simCards[2], hand, { C: { x: 310, y: 185 }, R0: 84, reach: 110, dent: 22 }),
+          M.sim.verlet(simCards[3], hand, { ax: 310, ay: 68, N: 14, L: 16, reach: 90, push: 3.2 }),
+        ];
+      }
+      const [hx, hy] = hand(t);
+      s.track('hand', [hx, hy]);
+      s.paint(() => {
+        simCards.forEach((c, idx) => {
+          const st = this._baked[idx].at(t);
+          card({ x: c.x, y: c.y, w: c.w, h: c.h, r: 24 }, surface);
+          text(c.name, c.x + 86, c.y + 42, { size: 28, weight: 650, color: '#5b6660' });
+          if (idx === 0) {
+            const [dx, dy] = st;
+            const bx = c.x + 310 + dx, by = c.y + 185 + dy;
+            card({ x: bx - 110, y: by - 42, w: 220, h: 84, r: 42 }, accent, { border: null });
+            text('Magnetic', bx, by, { size: 30, weight: 650, color: surface });
+          } else if (idx === 1) {
+            const [fx, fy] = st;
+            disc(c.x + fx, c.y + fy, 34, accentSoft);
+            disc(c.x + fx, c.y + fy, 16, accent);
+          } else if (idx === 2) {
+            const cx = c.x + 310, cy = c.y + 185;
+            ctx.save();
+            ctx.beginPath();
+            for (let i = 0; i < st.length; i++) {
+              const a = (i / st.length) * Math.PI * 2;
+              const rr = 84 * (1 + st[i]);
+              const px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr;
+              if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.fillStyle = accentSoft;
+            ctx.fill();
+            ctx.strokeStyle = accent;
+            ctx.lineWidth = 4;
+            ctx.stroke();
+            ctx.restore();
+          } else if (idx === 3) {
+            ctx.save();
+            ctx.beginPath();
+            for (let i = 0; i + 1 < st.length; i += 2) {
+              const px = c.x + st[i], py = c.y + st[i + 1];
+              if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.strokeStyle = ink;
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+            disc(c.x + st[0], c.y + st[1], 8, accent);
+            disc(c.x + st[st.length - 2], c.y + st[st.length - 1], 14, accent);
+            ctx.restore();
+          }
+        });
+        pointer(hx, hy, 1);
+      });
+    } },
+  };
+
+  const query = new URLSearchParams(location.search);
+  const capture = query.has('capture');
+  document.documentElement.classList.toggle('capture', capture);
+  const library = document.querySelector('#library');
+  const heading = document.querySelector('#name'), description = document.querySelector('#description');
+  const play = document.querySelector('#play'), slider = document.querySelector('#time'), clock = document.querySelector('#clock');
+  const links = new Map();
+  const groups = new Map();
+  window.__demos = Object.entries(demos).map(([name, { group, note, dur, shots }]) => ({ name, group, note, dur, shots }));
+  for (const { name, group } of window.__demos) {
+    if (!groups.has(group)) {
+      const section = document.createElement('section');
+      const label = document.createElement('h2');
+      label.textContent = group;
+      section.append(label);
+      library.append(section);
+      groups.set(group, section);
+    }
+    const link = document.createElement('a');
+    link.href = `?demo=${name}&play`;
+    link.textContent = name;
+    groups.get(group).append(link);
+    links.set(name, link);
+  }
+
+  let demo, currentTime = 0, animation = 0;
+  function render(t, draw) {
+    const tracks = {};
+    if (draw) studioGround();
+    demo.render(t, {
+      paint: (paint) => { if (draw) paint(); },
+      track: (name, pose) => { if (!draw) tracks[name] = pose; },
+    });
+    return tracks;
+  }
+
+  function show(t) {
+    currentTime = M.clamp(t, 0, demo.dur);
+    render(currentTime, true);
+    slider.value = currentTime;
+    clock.value = `${currentTime.toFixed(2)} s`;
+  }
+
+  function stop() {
+    cancelAnimationFrame(animation);
+    animation = 0;
+    play.textContent = 'Play';
+  }
+
+  function start() {
+    const origin = performance.now() - 1000 * (currentTime < demo.dur ? currentTime : 0);
+    play.textContent = 'Pause';
+    const loop = (now) => {
+      show(((now - origin) / 1000) % (demo.dur + .35));
+      animation = requestAnimationFrame(loop);
+    };
+    animation = requestAnimationFrame(loop);
+  }
+
+  function selectDemo(name) {
+    if (!Object.hasOwn(demos, name)) return false;
+    stop();
+    demo = demos[name];
+    window.__meta = { dur: demo.dur, fps: 60, demo: name };
+    heading.textContent = name;
+    description.textContent = demo.note;
+    slider.max = demo.dur;
+    for (const [key, link] of links) {
+      if (key === name) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    show(0);
+    return true;
+  }
+
+  window.__seek = (t) => { stop(); show(t); };
+  window.__track = (t) => render(M.clamp(t, 0, demo.dur), false);
+  play.addEventListener('click', () => animation ? stop() : start());
+  slider.addEventListener('input', () => window.__seek(Number(slider.value)));
+  // Canvas faces are not requested by layout. Load them before the first measurement or frame.
+  window.__ready = Promise.all([
+    document.fonts.load('500 32px Inter'),
+    document.fonts.load('600 116px Inter'),
+    document.fonts.load('400 220px "EB Garamond"'),
+    document.fonts.load('600 220px "EB Garamond"'),
+    document.fonts.load('500 32px "Noto Sans SC"', '开口就能写'),
+    document.fonts.load('700 32px "Noto Sans SC"', '开口就能写'),
+  ]).then(() => document.fonts.ready).then(() => {
+    if (!selectDemo(query.get('demo'))) { selectDemo('morphRect'); show(.78); }
+    if (query.has('t') && Number.isFinite(Number(query.get('t')))) show(Number(query.get('t')));
+    play.disabled = slider.disabled = false;
+    if (query.has('play')) start();
+  });
+</script>
+</body>
+</html>

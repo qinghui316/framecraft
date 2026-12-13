@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Looks &amp; Material Families · onecut</title>
+  <style>
+    /* theme-fonts */
+    /* sheet-layout */
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #ffffff; font-synthesis: none; }
+    main {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+    }
+    article.tile {
+      position: relative;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      height: var(--card-height);
+      padding: 24px 30px 20px;
+      color: var(--ink);
+      background: var(--ground);
+      overflow: hidden;
+      border-right: 1px solid rgba(15, 23, 42, .08);
+      border-bottom: 1px solid rgba(15, 23, 42, .08);
+    }
+    article.tile:nth-child(2n) { border-right: none; }
+    .tile-light {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: var(--stage-light);
+    }
+    .tile-head, .specimen, .swatches { position: relative; z-index: 1; }
+    .tile-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      font: var(--mono-weight) 11.5px/1 var(--mono);
+      letter-spacing: 0.01em;
+    }
+    .name {
+      color: var(--ink);
+      font-family: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .meta {
+      color: var(--mute);
+      font-size: 11px;
+    }
+    .specimen {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 208px;
+      align-items: center;
+      gap: 24px;
+      padding: 10px 0 12px;
+    }
+    .copy h2 {
+      margin: 0;
+      color: var(--ink);
+      font: var(--display-weight) 50px/0.98 var(--display);
+      letter-spacing: var(--display-tracking);
+    }
+    .cjk {
+      margin-top: 7px;
+      color: var(--ink);
+      font: var(--cjk-specimen-weight) 25px/1.15 var(--cjk);
+      letter-spacing: var(--display-tracking-cjk);
+    }
+    .copy p {
+      margin: 8px 0 0;
+      color: var(--mute);
+      font: var(--text-weight) 12.5px/1.45 var(--text);
+      letter-spacing: var(--text-tracking);
+      max-width: 44ch;
+    }
+    .sample {
+      background: var(--card);
+      color: var(--ink);
+      border: var(--surface-edge);
+      border-radius: 12px;
+      box-shadow: var(--surface-sheen), var(--surface-elevation);
+      font: var(--mono-weight) 11.5px/1.35 var(--mono);
+      font-variant-numeric: tabular-nums;
+      overflow: hidden;
+    }
+    article.tile[data-material="graphic-flat"] .sample {
+      border-radius: 6px;
+    }
+    .command, .readout, .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .command {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--line);
+    }
+    .command code { font: inherit; color: var(--ink); }
+    .status { width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); }
+    .readout {
+      padding: 9px 13px 0;
+      color: var(--mute);
+      font-size: 11px;
+    }
+    .readout b { color: var(--ink); font-weight: 600; }
+    .actions { padding: 8px 10px 10px 13px; }
+    .actions > span:first-child { font-size: 11px; color: var(--mute); }
+    .render {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--button-ink);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font: 500 10px/1.2 var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .chip { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .chip i {
+      display: block;
+      height: 15px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+    }
+    .chip span { color: var(--ink); font-weight: 600; white-space: nowrap; }
+    .chip code { color: var(--mute); font: inherit; font-size: 9.5px; text-transform: uppercase; }
+
+    article.legend {
+      background: #f5f5f4;
+      color: #1c1917;
+      --ink: #1c1917;
+      --mute: #6b655e;
+      --line: #e4e0d8;
+      --mono: Inter, sans-serif;
+      --text: Inter, sans-serif;
+      --mono-weight: 500;
+    }
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 20px;
+      align-self: center;
+      padding: 8px 0;
+    }
+    .legend-grid div {
+      padding: 12px 14px;
+      background: #ffffff;
+      border: 1px solid #e5e2dc;
+      border-radius: 10px;
+    }
+    .legend-grid strong {
+      display: block;
+      font: 600 12.5px/1.2 Inter, sans-serif;
+      color: #18181b;
+      margin-bottom: 4px;
+    }
+    .legend-grid span {
+      display: block;
+      font: 450 11.5px/1.4 Inter, sans-serif;
+      color: #57534e;
+    }
+    .legend-foot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #e4e0d8;
+      color: #57534e;
+      font: 500 11px/1 Inter, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <main><!-- theme-cards --></main>
+</body>
+</html>

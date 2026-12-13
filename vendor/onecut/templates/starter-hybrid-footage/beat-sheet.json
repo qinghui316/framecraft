@@ -1,0 +1,142 @@
+{
+  "version": "1.0",
+  "template": "starter-hybrid-footage",
+  "title": "Splice / Mark a frame",
+  "fps": 60,
+  "size": [
+    1920,
+    1080
+  ],
+  "duration": 12.75,
+  "bpm": 120,
+  "palette": {
+    "ground": "#f6f7f5",
+    "surface": "#ffffff",
+    "ink": "#18211b",
+    "accent": "#15803d"
+  },
+  "beats": [
+    {
+      "id": "preview",
+      "t": 0,
+      "dur": 2,
+      "mode": "chase",
+      "box": [
+        440,
+        375,
+        640,
+        360
+      ],
+      "zoom": 1.22
+    },
+    {
+      "id": "mark",
+      "t": 2,
+      "dur": 0.75,
+      "mode": "impact",
+      "box": [
+        480,
+        425,
+        640,
+        360
+      ],
+      "zoom": 1.38,
+      "carryFrom": "preview",
+      "carryObject": "monitor"
+    },
+    {
+      "id": "split",
+      "t": 2.75,
+      "dur": 2,
+      "mode": "pullback",
+      "box": [
+        610,
+        375,
+        640,
+        360
+      ],
+      "zoom": 0.91,
+      "carryFrom": "mark",
+      "carryObject": "monitor",
+      "moveDur": 1.2
+    },
+    {
+      "id": "review",
+      "t": 4.75,
+      "dur": 3,
+      "mode": "read",
+      "box": [
+        640,
+        360,
+        640,
+        360
+      ],
+      "zoom": 1,
+      "carryFrom": "split",
+      "carryObject": "monitor",
+      "readWindow": true,
+      "live": [
+        [
+          160,
+          350,
+          880,
+          495
+        ]
+      ]
+    },
+    {
+      "id": "pick",
+      "t": 7.75,
+      "dur": 0.75,
+      "mode": "chase",
+      "box": [
+        790,
+        375,
+        640,
+        360
+      ],
+      "zoom": 1.14,
+      "carryFrom": "review",
+      "carryObject": "monitor"
+    },
+    {
+      "id": "log",
+      "t": 8.5,
+      "dur": 1.5,
+      "mode": "chase",
+      "box": [
+        830,
+        415,
+        640,
+        360
+      ],
+      "zoom": 1.27,
+      "carryFrom": "pick",
+      "carryObject": "monitor"
+    },
+    {
+      "id": "archive",
+      "t": 10.0,
+      "dur": 2.75,
+      "mode": "read",
+      "box": [
+        640,
+        360,
+        640,
+        360
+      ],
+      "zoom": 1,
+      "carryFrom": "log",
+      "carryObject": "monitor",
+      "readWindow": true,
+      "live": [
+        [
+          160,
+          350,
+          880,
+          495
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "cjk": {
+    "default": "noto",
+    "noto": {
+      "face": "Noto Sans SC",
+      "weights": [
+        500,
+        700,
+        800,
+        900
+      ]
+    },
+    "lxgw": {
+      "face": "LXGW WenKai",
+      "weights": [
+        500
+      ]
+    },
+    "none": null
+  },
+  "looks": {
+    "paper": {
+      "material": "editorial-matte",
+      "mood": "Warm white and charcoal with a single green mark. Quiet product editorial.",
+      "color": {
+        "ground": "#f8f7f2",
+        "deep": "#ece8df",
+        "card": "#ffffff",
+        "line": "#e3ded2",
+        "mute": "#716d63",
+        "ink": "#1b1a17",
+        "accent": "#11764c",
+        "accent2": "#9d3136"
+      },
+      "type": {
+        "display": {
+          "face": "Playfair Display",
+          "weight": 700,
+          "tracking": -0.025
+        },
+        "text": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": -0.01
+        },
+        "mono": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": 0
+        }
+      }
+    },
+    "dusk": {
+      "material": "studio-dark",
+      "mood": "Violet-black, warm cream and lit lavender. The subject emerges from the dark.",
+      "color": {
+        "ground": "#171521",
+        "deep": "#0b0911",
+        "card": "#242032",
+        "line": "#413951",
+        "mute": "#9d96ad",
+        "ink": "#f1ebdf",
+        "accent": "#a491ff",
+        "accent2": "#edc66e"
+      },
+      "type": {
+        "display": {
+          "face": "Poppins",
+          "weight": 700,
+          "tracking": -0.035
+        },
+        "text": {
+          "face": "Inter",
+          "weight": 450,
+          "tracking": -0.01
+        },
+        "mono": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": 0
+        }
+      }
+    },
+    "tabletop": {
+      "material": "editorial-matte",
+      "mood": "Warm stone, porcelain and red-orange under soft studio light.",
+      "color": {
+        "ground": "#f0eae0",
+        "deep": "#dcd3c6",
+        "card": "#fdfaf5",
+        "line": "#d3c8ba",
+        "mute": "#6c6257",
+        "ink": "#231d18",
+        "accent": "#bc422b",
+        "accent2": "#286d55"
+      },
+      "type": {
+        "display": {
+          "face": "Inter",
+          "weight": 750,
+          "tracking": -0.035
+        },
+        "text": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": -0.015
+        },
+        "mono": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": 0
+        }
+      }
+    },
+    "ultramarine": {
+      "material": "graphic-flat",
+      "mood": "Ultramarine and ivory with yellow accents. Large, compact poster type.",
+      "color": {
+        "ground": "#293cce",
+        "deep": "#14218e",
+        "card": "#202ba9",
+        "line": "#656fe4",
+        "mute": "#c2cbfc",
+        "ink": "#ffffff",
+        "accent": "#ffdc57",
+        "accent2": "#ff9e79"
+      },
+      "type": {
+        "display": {
+          "face": "Archivo Black",
+          "weight": 400,
+          "tracking": -0.032
+        },
+        "text": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": -0.01
+        },
+        "mono": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": 0
+        }
+      }
+    },
+    "riso": {
+      "material": "graphic-flat",
+      "mood": "Cream stock, hot pink and cobalt with a narrow printed headline.",
+      "color": {
+        "ground": "#f3ebd9",
+        "deep": "#ded0b8",
+        "card": "#fff9ed",
+        "line": "#d8ccb5",
+        "mute": "#71655b",
+        "ink": "#2c2530",
+        "accent": "#bb2377",
+        "accent2": "#205bb8"
+      },
+      "type": {
+        "display": {
+          "face": "Roboto Condensed",
+          "weight": 850,
+          "tracking": -0.015
+        },
+        "text": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": 0
+        },
+        "mono": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": 0
+        }
+      }
+    },
+    "ember": {
+      "material": "editorial-matte",
+      "mood": "Pale amber paper, brown ink and warm orange. A soft editorial palette.",
+      "color": {
+        "ground": "#fcf6ee",
+        "deep": "#efe0cd",
+        "card": "#fffaf3",
+        "line": "#dfceba",
+        "mute": "#806959",
+        "ink": "#312219",
+        "accent": "#b84323",
+        "accent2": "#c36a27"
+      },
+      "type": {
+        "display": {
+          "face": "Cormorant Garamond",
+          "weight": 700,
+          "tracking": -0.02
+        },
+        "text": {
+          "face": "Inter",
+          "weight": 450,
+          "tracking": -0.005
+        },
+        "mono": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": 0
+        }
+      }
+    },
+    "thermal": {
+      "material": "graphic-flat",
+      "mood": "Near-neutral studio grey with red and violet heat-map accents.",
+      "color": {
+        "ground": "#ebe9e6",
+        "deep": "#d8d3cd",
+        "card": "#faf9f7",
+        "line": "#d6d0ce",
+        "mute": "#665d62",
+        "ink": "#221e24",
+        "accent": "#ac303d",
+        "accent2": "#514bb6"
+      },
+      "type": {
+        "display": {
+          "face": "Anton",
+          "weight": 400,
+          "tracking": 0.01
+        },
+        "text": {
+          "face": "Roboto Condensed",
+          "weight": 500,
+          "tracking": 0.005
+        },
+        "mono": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": 0
+        }
+      }
+    },
+    "porcelain": {
+      "material": "studio-light",
+      "mood": "Soft studio white, graphite type and a restrained green accent.",
+      "color": {
+        "ground": "#f8f9fa",
+        "deep": "#eceff2",
+        "card": "#ffffff",
+        "line": "#e2e6eb",
+        "mute": "#5c6370",
+        "ink": "#111318",
+        "accent": "#15803d",
+        "accent2": "#86efac"
+      },
+      "type": {
+        "display": {
+          "face": "Inter",
+          "weight": 700,
+          "tracking": -0.025
+        },
+        "text": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": -0.01
+        },
+        "mono": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": 0
+        }
+      }
+    },
+    "obsidian": {
+      "material": "studio-dark",
+      "mood": "Near-black studio ground with crisp edges and an emerald accent.",
+      "color": {
+        "ground": "#0b0c10",
+        "deep": "#050608",
+        "card": "#14161e",
+        "line": "#272b38",
+        "mute": "#949ba8",
+        "ink": "#f3f4f6",
+        "accent": "#34d399",
+        "accent2": "#10b981"
+      },
+      "type": {
+        "display": {
+          "face": "Inter",
+          "weight": 700,
+          "tracking": -0.025
+        },
+        "text": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": -0.01
+        },
+        "mono": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": 0
+        }
+      }
+    },
+    "studio-glass": {
+      "material": "studio-light",
+      "mood": "Frosted surfaces, cool white light and a cobalt accent.",
+      "color": {
+        "ground": "#fafafa",
+        "deep": "#eff1f5",
+        "card": "#ffffff",
+        "line": "#e4e7ec",
+        "mute": "#5f6672",
+        "ink": "#14171f",
+        "accent": "#2563eb",
+        "accent2": "#93c5fd"
+      },
+      "type": {
+        "display": {
+          "face": "Poppins",
+          "weight": 700,
+          "tracking": -0.025
+        },
+        "text": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": -0.01
+        },
+        "mono": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": 0
+        }
+      }
+    },
+    "editorial-cn": {
+      "material": "editorial-matte",
+      "mood": "Warm paper, bold editorial type and accents for Chinese title cards.",
+      "color": {
+        "ground": "#faf8f5",
+        "deep": "#efeae2",
+        "card": "#ffffff",
+        "line": "#e4ddd3",
+        "mute": "#635d56",
+        "ink": "#1a1816",
+        "accent": "#15803d",
+        "accent2": "#b45309"
+      },
+      "type": {
+        "display": {
+          "face": "Playfair Display",
+          "weight": 700,
+          "tracking": -0.015
+        },
+        "text": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": -0.005
+        },
+        "mono": {
+          "face": "Inter",
+          "weight": 500,
+          "tracking": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "version": "1.0",
+  "template": "starter-ui-reel",
+  "title": "Relay / Release desk",
+  "fps": 60,
+  "size": [
+    1920,
+    1080
+  ],
+  "duration": 13.0,
+  "bpm": 120,
+  "palette": {
+    "ground": "#f6f7f5",
+    "surface": "#ffffff",
+    "ink": "#18211b",
+    "accent": "#15803d"
+  },
+  "beats": [
+    {
+      "id": "intake",
+      "t": 0,
+      "dur": 2,
+      "mode": "chase",
+      "box": [
+        230,
+        370,
+        640,
+        360
+      ],
+      "zoom": 1.42
+    },
+    {
+      "id": "select",
+      "t": 2,
+      "dur": 2.5,
+      "mode": "read",
+      "box": [
+        270,
+        420,
+        640,
+        360
+      ],
+      "zoom": 1.62,
+      "carryFrom": "intake",
+      "carryObject": "focus",
+      "readWindow": true
+    },
+    {
+      "id": "route",
+      "t": 4.5,
+      "dur": 0.75,
+      "mode": "chase",
+      "box": [
+        1020,
+        370,
+        640,
+        360
+      ],
+      "zoom": 1.05,
+      "carryFrom": "select",
+      "carryObject": "focus"
+    },
+    {
+      "id": "review",
+      "t": 5.25,
+      "dur": 3,
+      "mode": "read",
+      "box": [
+        1130,
+        380,
+        640,
+        360
+      ],
+      "zoom": 1.42,
+      "carryFrom": "route",
+      "carryObject": "focus",
+      "readWindow": true
+    },
+    {
+      "id": "approve",
+      "t": 8.25,
+      "dur": 0.75,
+      "mode": "impact",
+      "box": [
+        1190,
+        430,
+        640,
+        360
+      ],
+      "zoom": 1.62,
+      "carryFrom": "review",
+      "carryObject": "focus"
+    },
+    {
+      "id": "ship",
+      "t": 9.0,
+      "dur": 1.5,
+      "mode": "chase",
+      "box": [
+        1910,
+        380,
+        640,
+        360
+      ],
+      "zoom": 1.14,
+      "carryFrom": "approve",
+      "carryObject": "focus"
+    },
+    {
+      "id": "receipt",
+      "t": 10.5,
+      "dur": 2.5,
+      "mode": "read",
+      "box": [
+        2030,
+        370,
+        640,
+        360
+      ],
+      "zoom": 1.42,
+      "carryFrom": "ship",
+      "carryObject": "focus",
+      "readWindow": true
+    }
+  ]
+}

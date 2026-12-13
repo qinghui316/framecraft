@@ -1,0 +1,126 @@
+{
+  "version": "1.0",
+  "template": "starter-morph-carry",
+  "title": "Fold / Build a workflow",
+  "fps": 60,
+  "size": [
+    1920,
+    1080
+  ],
+  "duration": 13.25,
+  "bpm": 120,
+  "palette": {
+    "ground": "#f6f7f5",
+    "surface": "#ffffff",
+    "ink": "#18211b",
+    "accent": "#15803d"
+  },
+  "beats": [
+    {
+      "id": "command",
+      "t": 0,
+      "dur": 2,
+      "mode": "chase",
+      "box": [
+        460,
+        350,
+        640,
+        360
+      ],
+      "zoom": 1.35
+    },
+    {
+      "id": "expand",
+      "t": 2,
+      "dur": 1.5,
+      "mode": "chase",
+      "box": [
+        550,
+        360,
+        640,
+        360
+      ],
+      "zoom": 1.12,
+      "carryFrom": "command",
+      "carryObject": "recipe"
+    },
+    {
+      "id": "inspect",
+      "t": 3.5,
+      "dur": 2.75,
+      "mode": "read",
+      "box": [
+        580,
+        360,
+        640,
+        360
+      ],
+      "zoom": 1.32,
+      "carryFrom": "expand",
+      "carryObject": "recipe",
+      "readWindow": true
+    },
+    {
+      "id": "connect",
+      "t": 6.25,
+      "dur": 0.75,
+      "mode": "chase",
+      "box": [
+        670,
+        350,
+        640,
+        360
+      ],
+      "zoom": 1.06,
+      "carryFrom": "inspect",
+      "carryObject": "recipe"
+    },
+    {
+      "id": "trace",
+      "t": 7.0,
+      "dur": 2.75,
+      "mode": "read",
+      "box": [
+        720,
+        365,
+        640,
+        360
+      ],
+      "zoom": 1.24,
+      "carryFrom": "connect",
+      "carryObject": "recipe",
+      "readWindow": true
+    },
+    {
+      "id": "fold",
+      "t": 9.75,
+      "dur": 0.75,
+      "mode": "impact",
+      "box": [
+        760,
+        350,
+        640,
+        360
+      ],
+      "zoom": 1.04,
+      "carryFrom": "trace",
+      "carryObject": "recipe"
+    },
+    {
+      "id": "saved",
+      "t": 10.5,
+      "dur": 2.75,
+      "mode": "read",
+      "box": [
+        770,
+        375,
+        640,
+        360
+      ],
+      "zoom": 1.38,
+      "carryFrom": "fold",
+      "carryObject": "recipe",
+      "readWindow": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+:root {
+  --bg: #0f1115;
+  --fg: #f3f4f6;
+  --muted: #9aa3b2;
+  --surface: #181c22;
+  --border: #2b313c;
+  --brand: #3b82f6;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --font-display: Inter, "Helvetica Neue", Arial, sans-serif;
+  --font-body: Inter, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --radius: 2.4cqmin;
+  --space-1: 1.2cqmin;
+  --space-2: 2.4cqmin;
+  --space-3: 4cqmin;
+  --dur-beat: 0.4s;
+  --ease-standard: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-emphasis: cubic-bezier(0.19, 1, 0.22, 1);
+}

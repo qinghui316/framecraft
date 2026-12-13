@@ -1,0 +1,294 @@
+{
+  "name": "framecraft-craft-kit",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "source": "https://github.com/heygen-com/hyperframes",
+  "themes": [
+    {
+      "id": "cinema-porcelain",
+      "file": "themes/cinema-porcelain.css",
+      "description": "Warm porcelain, carbon ink & cinema orange (precision tools, hardware, minimalist launches)"
+    },
+    {
+      "id": "editorial",
+      "file": "themes/editorial.css",
+      "description": "Warm paper, serif & forest green (deep explainers, courses, editorial stories)"
+    },
+    {
+      "id": "neutral",
+      "file": "themes/neutral.css",
+      "description": "Cool porcelain & classic blue (clean software workspaces, SaaS UI demos)"
+    },
+    {
+      "id": "dark",
+      "file": "themes/dark.css",
+      "description": "Restrained charcoal studio & soft blue (code, dark hardware, developer tools)"
+    }
+  ],
+  "primitives": [
+    {
+      "id": "grain-overlay",
+      "file": "primitives/grain-overlay.html",
+      "sourceType": "component",
+      "pattern": "snippet",
+      "category": "surface",
+      "duration": 4.0,
+      "previewAt": 1.0,
+      "routes": ["promo", "longform"],
+      "description": "Pure-CSS subtle film grain texture overlay"
+    },
+    {
+      "id": "light-sweep-pass",
+      "file": "primitives/light-sweep-pass.html",
+      "sourceType": "component",
+      "pattern": "template",
+      "category": "surface",
+      "duration": 4.0,
+      "previewAt": 1.7,
+      "routes": ["promo", "longform"],
+      "description": "Traveling key light pass re-shading a slotted scene"
+    },
+    {
+      "id": "typed-prompt",
+      "file": "primitives/typed-prompt.html",
+      "sourceType": "component",
+      "pattern": "template",
+      "category": "product-ui",
+      "duration": 4.0,
+      "previewAt": 2.3,
+      "routes": ["promo"],
+      "description": "Deterministic human-cadence prompt typing with optional typo correction"
+    },
+    {
+      "id": "agent-cursor",
+      "file": "primitives/agent-cursor.html",
+      "sourceType": "component",
+      "pattern": "template",
+      "category": "cursor",
+      "duration": 4.8,
+      "previewAt": 2.1,
+      "routes": ["promo", "longform"],
+      "description": "AI agent pointer with status pill, step typing, click ring, and check"
+    },
+    {
+      "id": "magnetic-cursor",
+      "file": "primitives/magnetic-cursor.html",
+      "sourceType": "component",
+      "pattern": "template",
+      "category": "cursor",
+      "duration": 3.6,
+      "previewAt": 1.8,
+      "routes": ["promo", "longform"],
+      "description": "Soft dot pointer gliding across toolbar and morphing into hover plates"
+    },
+    {
+      "id": "browser-device-stage",
+      "file": "primitives/browser-device-stage.html",
+      "sourceType": "component",
+      "pattern": "template",
+      "category": "product-ui",
+      "duration": 5.0,
+      "previewAt": 2.2,
+      "routes": ["promo", "longform"],
+      "description": "Token-native browser/window/phone stage with hairline chrome and slot swap"
+    },
+    {
+      "id": "ui-focus-zoom",
+      "file": "primitives/ui-focus-zoom.html",
+      "sourceType": "component",
+      "pattern": "template",
+      "category": "camera",
+      "duration": 4.5,
+      "previewAt": 2.6,
+      "routes": ["promo", "longform"],
+      "description": "App surface settles then smoothly zooms and pans to an anchored target"
+    },
+    {
+      "id": "focus-rack",
+      "file": "primitives/focus-rack.html",
+      "sourceType": "component",
+      "pattern": "template",
+      "category": "camera",
+      "duration": 3.5,
+      "previewAt": 2.1,
+      "routes": ["promo", "longform"],
+      "description": "Depth focus rack between two layered cards with synchronized blur and parallax"
+    },
+    {
+      "id": "titlecard-calm",
+      "file": "primitives/titlecard-calm.html",
+      "sourceType": "component",
+      "pattern": "template",
+      "category": "typography",
+      "duration": 4.0,
+      "previewAt": 2.0,
+      "routes": ["promo", "longform", "avatar"],
+      "description": "Restrained mono kicker and grotesque display title card"
+    },
+    {
+      "id": "logo-brand-close",
+      "file": "primitives/logo-brand-close.html",
+      "sourceType": "component",
+      "pattern": "template",
+      "category": "typography",
+      "duration": 4.0,
+      "previewAt": 2.6,
+      "routes": ["promo", "longform", "avatar"],
+      "description": "Wordmark letter cascade with accent brand period and calm tagline close"
+    },
+    {
+      "id": "per-word-rise",
+      "file": "primitives/per-word-rise.html",
+      "sourceType": "component",
+      "pattern": "template",
+      "category": "typography",
+      "duration": 3.5,
+      "previewAt": 1.8,
+      "routes": ["promo"],
+      "description": "Blur-to-sharp per-word cascade entrance that locks cleanly"
+    },
+    {
+      "id": "kinetic-type-swap",
+      "file": "primitives/kinetic-type-swap.html",
+      "sourceType": "component",
+      "pattern": "template",
+      "category": "typography",
+      "duration": 4.0,
+      "previewAt": 2.9,
+      "routes": ["promo"],
+      "description": "Fixed sentence anchor with one masked keyword slot rolling through options"
+    },
+    {
+      "id": "vox-annotate",
+      "file": "primitives/vox-annotate.html",
+      "sourceType": "component",
+      "pattern": "template",
+      "category": "editorial",
+      "duration": 4.0,
+      "previewAt": 2.4,
+      "routes": ["longform", "avatar"],
+      "description": "Hand-drawn marker underline/circle on held sentence with callout connector"
+    },
+    {
+      "id": "before-after-wipe",
+      "file": "primitives/before-after-wipe.html",
+      "sourceType": "component",
+      "pattern": "template",
+      "category": "editorial",
+      "duration": 4.0,
+      "previewAt": 2.2,
+      "routes": ["promo", "longform"],
+      "description": "Slotted before/after comparison wiped by a persistent divider"
+    },
+    {
+      "id": "chart-story",
+      "file": "primitives/chart-story.html",
+      "sourceType": "component",
+      "pattern": "template",
+      "category": "data",
+      "duration": 5.0,
+      "previewAt": 3.2,
+      "routes": ["promo", "longform"],
+      "description": "Animated bar/line chart building in reading order with exact data labels"
+    },
+    {
+      "id": "code-morph",
+      "file": "primitives/code-morph.html",
+      "sourceType": "block",
+      "pattern": "standalone",
+      "category": "code",
+      "duration": 7.0,
+      "previewAt": 3.2,
+      "routes": ["promo", "longform"],
+      "description": "Token-by-token code transformation between two snippets"
+    },
+    {
+      "id": "code-diff",
+      "file": "primitives/code-diff.html",
+      "sourceType": "block",
+      "pattern": "standalone",
+      "category": "code",
+      "duration": 6.0,
+      "previewAt": 3.2,
+      "routes": ["promo", "longform"],
+      "description": "Colored code diff with collapsing removals and expanding additions"
+    },
+    {
+      "id": "cursor-zoom-follow",
+      "file": "primitives/cursor-zoom-follow.html",
+      "sourceType": "component",
+      "pattern": "template",
+      "category": "cursor",
+      "duration": 5.8,
+      "previewAt": 2.6,
+      "routes": ["promo", "longform"],
+      "description": "Screen Studio style spring-following auto-zoom cursor over screenshots"
+    },
+    {
+      "id": "streaming-text",
+      "file": "primitives/streaming-text.html",
+      "sourceType": "component",
+      "pattern": "snippet",
+      "category": "product-ui",
+      "duration": 4.0,
+      "previewAt": 2.2,
+      "routes": ["promo", "longform"],
+      "description": "Measured AI answer token-burst reveal from fresh grey to solid ink"
+    },
+    {
+      "id": "state-chip-rail",
+      "file": "primitives/state-chip-rail.html",
+      "sourceType": "component",
+      "pattern": "template",
+      "category": "product-ui",
+      "duration": 5.0,
+      "previewAt": 2.5,
+      "routes": ["promo", "longform"],
+      "description": "Seek-safe mono state chip rail stepping through workflow phases"
+    },
+    {
+      "id": "modal-morph",
+      "file": "primitives/modal-morph.html",
+      "sourceType": "component",
+      "pattern": "template",
+      "category": "product-ui",
+      "duration": 4.0,
+      "previewAt": 2.2,
+      "routes": ["promo"],
+      "description": "Shared-element card-to-panel expansion morph"
+    },
+    {
+      "id": "native-notification-pop",
+      "file": "primitives/native-notification-pop.html",
+      "sourceType": "component",
+      "pattern": "template",
+      "category": "product-ui",
+      "duration": 3.0,
+      "previewAt": 1.4,
+      "routes": ["promo"],
+      "description": "Spring-physics iOS/macOS style notification banner drop-in"
+    },
+    {
+      "id": "lt-clean-bar",
+      "file": "primitives/lt-clean-bar.html",
+      "sourceType": "block",
+      "pattern": "standalone",
+      "category": "lower-third",
+      "duration": 4.8,
+      "previewAt": 2.0,
+      "routes": ["longform", "avatar"],
+      "description": "Minimal light card lower-third with accent bar and clip-wipe entrance"
+    },
+    {
+      "id": "lt-side-rule",
+      "file": "primitives/lt-side-rule.html",
+      "sourceType": "block",
+      "pattern": "standalone",
+      "category": "lower-third",
+      "duration": 4.8,
+      "previewAt": 2.0,
+      "routes": ["longform", "avatar"],
+      "description": "Cardless vertical-rule lower-third for live or avatar footage"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "click-soft": {
+    "file": "click-soft.mp3",
+    "duration": 0.37,
+    "description": "Quiet short click — low-key UI tap / soft selection. Short accent, sync exactly to the on-screen action.",
+    "sourceType": "library",
+    "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/click-soft.mp3",
+    "license": "Apache-2.0"
+  },
+  "click": {
+    "file": "click.mp3",
+    "duration": 0.37,
+    "description": "Crisp UI click — button press, toggle, selection. Short accent, sync exactly to the on-screen action.",
+    "sourceType": "library",
+    "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/click.mp3",
+    "license": "Apache-2.0"
+  },
+  "key-press": {
+    "file": "key-press.mp3",
+    "duration": 0.4,
+    "description": "Single key press — one keystroke / terminal-input beat. Short accent, sync to the typed character.",
+    "sourceType": "library",
+    "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/key-press.mp3",
+    "license": "Apache-2.0"
+  },
+  "typing": {
+    "file": "typing.mp3",
+    "duration": 1.5,
+    "description": "Typing burst (~1.5s of keys) — keyboard / code typing reveal, text-being-typed beat. Start as the text begins typing.",
+    "sourceType": "library",
+    "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/typing.mp3",
+    "license": "Apache-2.0"
+  },
+  "chime": {
+    "file": "chime.mp3",
+    "duration": 2.5,
+    "description": "Soft melodic chime — gentle positive beat: success/confirmation or a lighthearted transition. Sync to the visual moment.",
+    "sourceType": "library",
+    "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/chime.mp3",
+    "license": "Apache-2.0"
+  },
+  "pop": {
+    "file": "pop.mp3",
+    "duration": 0.72,
+    "description": "Quick pop — element appear/spawn, chip/tag/badge in. Small precise accent, sync to the pop-in.",
+    "sourceType": "library",
+    "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/pop.mp3",
+    "license": "Apache-2.0"
+  },
+  "ping": {
+    "file": "ping.mp3",
+    "duration": 1.32,
+    "description": "Sharp electronic ping — punchy accent on a key reveal or data point. Sync to the beat.",
+    "sourceType": "library",
+    "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/ping.mp3",
+    "license": "Apache-2.0"
+  },
+  "notification": {
+    "file": "notification.mp3",
+    "duration": 2.46,
+    "description": "Notification chime — alert, message-in, toast/badge appears. Sync to the element entering.",
+    "sourceType": "library",
+    "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/notification.mp3",
+    "license": "Apache-2.0"
+  },
+  "whoosh-short": {
+    "file": "whoosh-short.mp3",
+    "duration": 0.57,
+    "description": "Short whoosh — quick swipe/slide accent, fast element move, snappy transition. Sync to the motion.",
+    "sourceType": "library",
+    "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/whoosh-short.mp3",
+    "license": "Apache-2.0"
+  },
+  "impact-bass-1": {
+    "file": "impact-bass-1.mp3",
+    "duration": 2.12,
+    "description": "Bass impact hit — logo/hero snap, headline slam. Trigger on the visual landing; decay carries into the next shot (J-cut).",
+    "sourceType": "library",
+    "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/impact-bass-1.mp3",
+    "license": "Apache-2.0"
+  },
+  "finger-snap": {
+    "file": "finger-snap.wav",
+    "duration": 0.959683,
+    "description": "One recorded finger snap by Karoryfer Samples.",
+    "sourceType": "recorded",
+    "source": "https://github.com/sfzinstruments/body_percussion/blob/4ac9d8966679c648b62fa10a188179e186b97f24/Samples/body/snap_l_rr1.wav",
+    "license": "CC0-1.0"
+  },
+  "mapping": {
+    "click-soft": {
+      "files": [
+        "click-soft.mp3"
+      ],
+      "sourceType": "library",
+      "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/click-soft.mp3",
+      "license": "Apache-2.0"
+    },
+    "click": {
+      "files": [
+        "click.mp3"
+      ],
+      "sourceType": "library",
+      "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/click.mp3",
+      "license": "Apache-2.0"
+    },
+    "key-press": {
+      "files": [
+        "key-press.mp3"
+      ],
+      "sourceType": "library",
+      "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/key-press.mp3",
+      "license": "Apache-2.0"
+    },
+    "typing": {
+      "files": [
+        "typing.mp3"
+      ],
+      "sourceType": "library",
+      "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/typing.mp3",
+      "license": "Apache-2.0"
+    },
+    "chime": {
+      "files": [
+        "chime.mp3"
+      ],
+      "sourceType": "library",
+      "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/chime.mp3",
+      "license": "Apache-2.0"
+    },
+    "pop": {
+      "files": [
+        "pop.mp3"
+      ],
+      "sourceType": "library",
+      "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/pop.mp3",
+      "license": "Apache-2.0"
+    },
+    "ping": {
+      "files": [
+        "ping.mp3"
+      ],
+      "sourceType": "library",
+      "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/ping.mp3",
+      "license": "Apache-2.0"
+    },
+    "notification": {
+      "files": [
+        "notification.mp3"
+      ],
+      "sourceType": "library",
+      "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/notification.mp3",
+      "license": "Apache-2.0"
+    },
+    "whoosh-short": {
+      "files": [
+        "whoosh-short.mp3"
+      ],
+      "sourceType": "library",
+      "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/whoosh-short.mp3",
+      "license": "Apache-2.0"
+    },
+    "impact-bass-1": {
+      "files": [
+        "impact-bass-1.mp3"
+      ],
+      "sourceType": "library",
+      "source": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/audio/assets/sfx/impact-bass-1.mp3",
+      "license": "Apache-2.0"
+    },
+    "finger-snap": {
+      "files": [
+        "finger-snap.wav"
+      ],
+      "sourceType": "recorded",
+      "source": "https://github.com/sfzinstruments/body_percussion/blob/4ac9d8966679c648b62fa10a188179e186b97f24/Samples/body/snap_l_rr1.wav",
+      "license": "CC0-1.0"
+    }
+  }
+}

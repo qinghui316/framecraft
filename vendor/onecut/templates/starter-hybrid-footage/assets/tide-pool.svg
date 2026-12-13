@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 495">
+  <rect width="880" height="495" fill="#e3f3e9"/>
+  <circle cx="670" cy="114" r="48" fill="#ffffff"/>
+  <path d="M0 255Q210 200 335 252T630 232T880 241V495H0Z" fill="#18211b" opacity=".25"/>
+  <path d="M0 303Q210 271 405 295T880 277V495H0Z" fill="#ffffff"/>
+  <path d="M0 341L106 316 208 365 267 384 335 437 440 495H0Z M880 408L787 390 682 431 587 495H880Z" fill="#18211b"/>
+</svg>

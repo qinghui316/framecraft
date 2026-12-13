@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id": "subject", "type": "string", "label": "Subject", "default": "Coast studies"}]'>
+<head>
+<meta charset="utf-8">
+<title>Press / Make a contact sheet</title>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/om.js"></script>
+<script src="vendor/om-motion.js"></script>
+<script src="vendor/om-uikit.js"></script>
+<style>
+@font-face { font-family: Inter; src: url("assets/fonts/Inter-var.woff") format("woff"); font-weight: 100 900; }
+@font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-500.woff") format("woff"); font-weight: 500; }
+@font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-700.woff") format("woff"); font-weight: 700; }
+:root { --ground: #f6f7f5; --card: #ffffff; --ink: #18211b; --accent: #15803d; --wash: #e3f3e9; --line: rgb(24 33 27 / 16%); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); }
+#film { position: relative; overflow: hidden; width: 1920px; height: 1080px; color: var(--ink); background: var(--ground); font: 500 32px/1.25 Inter, "Noto Sans SC", sans-serif; }
+#world { position: absolute; inset: 0; transform-origin: 0 0; }
+.surface { background: var(--card); border: 2px solid var(--line); box-shadow: inset 0 2px var(--card), 0 24px 52px -30px rgb(24 33 27 / 26%); }
+h1, h2, p { margin: 0; }
+.desk { position: absolute; left: 378px; top: 246px; width: 1164px; height: 638px; padding: 42px 56px; border-radius: 28px; }
+header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--line); padding-bottom: 20px; }
+header strong { font-size: 46px; letter-spacing: -.04em; }
+.source { position: absolute; left: 450px; top: 395px; font-size: 30px; }
+.input { position: absolute; left: 450px; top: 490px; width: 1020px; height: 134px; border: 2px solid var(--line); border-radius: 24px; background: var(--ground); display: flex; align-items: center; padding-left: 342px; }
+#album { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 270px; height: 70px; border-radius: 35px; background: var(--wash); border: 2px solid var(--accent); }
+#album::after { content: ""; position: absolute; inset: -8px; border: 4px solid var(--accent); border-radius: inherit; opacity: var(--light, 0); }
+#pointer { position: absolute; left: 0; top: 0; width: 40px; height: 48px; background: var(--ink); clip-path: polygon(0 0, 96% 55%, 56% 61%, 32% 100%); }
+#result { position: absolute; left: 450px; top: 652px; width: 1020px; height: 168px; display: flex; align-items: center; gap: 22px; padding: 20px; border-radius: 18px; }
+#result strong { margin-left: auto; margin-right: 24px; }
+</style>
+</head>
+<body>
+<main id="film" data-composition-id="film" data-om-signature="off" data-width="1920" data-height="1080">
+<div id="world">
+  <div class="desk surface"><header><strong>Printroom</strong><span>Contact sheet</span></header></div>
+  <div class="source">Album</div>
+  <div class="input"><span id="prompt">Choose an album</span></div>
+  <div id="result" class="surface">
+    <img width="476" height="120" src="assets/coast-prints.svg" alt="Three coastal prints showing a ridge, a cove and a headland">
+    <strong>3 prints ready</strong>
+  </div>
+  <div id="album" data-om-id="album" data-var-text="subject">Coast studies</div>
+  <div id="pointer"></div>
+</div>
+</main>
+<script>
+const defaults = JSON.parse(document.documentElement.dataset.compositionVariables);
+const V = { ...Object.fromEntries(defaults.map(v => [v.id, v.default])), ...OM.vars() };
+for (const el of document.querySelectorAll('[data-var-text]')) el.textContent = V[el.dataset.varText];
+const root = document.getElementById('film');
+const world = document.getElementById('world');
+const beats = [
+  {"id": "aim", "t": 0, "dur": 2, "mode": "chase", "box": [525, 330, 640, 360], "zoom": 1.21},
+  {"id": "press", "t": 2, "dur": 0.75, "mode": "impact", "box": [310, 243, 640, 360], "zoom": 1.55, "omega": 10, "zeta": 1, "amp": 4},
+  {"id": "drop", "t": 2.75, "dur": 1.5, "mode": "chase", "box": [540, 378, 640, 360], "zoom": 1.18},
+  {"id": "compose", "t": 4.25, "dur": 2, "mode": "chase", "box": [660, 380, 640, 360], "zoom": 1.36},
+  {"id": "proof", "t": 6.25, "dur": 2.75, "mode": "read", "box": [690, 390, 640, 360], "zoom": 1.52},
+  {"id": "develop", "t": 9.0, "dur": 0.75, "mode": "impact", "box": [770, 495, 640, 360], "zoom": 1.14, "omega": 10, "zeta": 1, "hitAt": 9.28, "amp": 6},
+  {"id": "print", "t": 9.75, "dur": 3, "mode": "read", "box": [720, 450, 640, 360], "zoom": 1.25}
+];
+const op = OM.operator(beats, { W: 1920, H: 1080 });
+op.bind(root);
+const tl = gsap.timeline({ paused: true });
+for (const beat of beats) tl.addLabel('scene:' + beat.id, beat.t);
+const last = beats[beats.length - 1];
+const D = last.t + last.dur;
+const album = document.getElementById('album');
+const pointer = document.getElementById('pointer');
+const promptLine = document.getElementById('prompt');
+const result = document.getElementById('result');
+const knots = [
+  { t: 0, x: 930, y: 600 }, { t: 1.1, x: 815, y: 524 },
+  { t: 2, x: 733, y: 424 }, { t: 2.45, x: 737, y: 427 },
+  { t: 3.6, x: 820, y: 545 }, { t: 4.1, x: 880, y: 650 },
+];
+function draw(t) {
+  world.style.transform = `matrix(${op.view(t).join(',')})`;
+  const cursor = OM.cursor(t, knots, [2]);
+  pointer.style.transform = `translate(${cursor.x}px, ${cursor.y}px) scale(${cursor.s})`;
+  const press = OM.glowPress(t, 2, { scale: .91 });
+  const chip = OM.hop(t, 2.75, 4.25, { x: 578, y: 378 }, { x: 478, y: 522 }, { height: 95 });
+  album.style.transform = `translate(${chip.x}px, ${chip.y}px) scale(${press.s})`;
+  album.style.setProperty('--light', press.haloOp * .55);
+  const letters = OM.typeOn(t, 4.25, 'Lay out three coastal prints.', { cps: 16 });
+  promptLine.textContent = t < 4.25 ? 'Choose an album' : letters.str;
+  const land = OM.motion.sstep(9, 9.28, t);
+  result.style.opacity = land;
+  result.style.transform = `translateY(${(1 - land) * 90}px)`;
+}
+OM.clock(tl, draw, D);
+(window.__timelines ||= {}).film = tl;
+</script>
+</body>
+</html>

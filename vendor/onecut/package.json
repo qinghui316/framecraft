@@ -1,0 +1,12 @@
+{
+  "name": "onecut",
+  "version": "1.0.0",
+  "description": "Direct single-stage motion films, UI reels and product launch videos as editable code — with 60 fps shutter blur, sound-led pacing and point-to-edit studio.",
+  "type": "module",
+  "bin": { "om": "cli/om.js", "onecut": "cli/om.js" },
+  "engines": { "node": ">=22" },
+  "files": ["cli", "studio", "runtime", "templates", "fonts", "looks", "gallery", "examples", "skills", "LICENSE", "THIRD_PARTY.md"],
+  "scripts": { "test": "node --import ./test/setup.mjs --test test/*.test.js" },
+  "keywords": ["motion-graphics", "launch-video", "ui-reel", "agent-skill", "claude-code", "codex", "gsap"],
+  "license": "MIT"
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>剪辑复核</title>
+  <script>
+    // The distributed example lives one level below its assets.
+    if (location.pathname.endsWith("/craft-kit/starter/index.html")) {
+      const base = document.createElement("base");
+      base.href = "../";
+      document.head.appendChild(base);
+    }
+  </script>
+  <link rel="stylesheet" href="themes/cinema-porcelain.css">
+  <script src="runtime/gsap.min.js"></script>
+  <script src="runtime/craft-kit-host.js"></script>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: var(--bg); color: var(--fg) }
+    main { position: relative; width: 100vw; height: 100vh; overflow: hidden }
+    section { position: absolute; left: 8%; width: 84%; height: 28% }
+    #input { top: 20% }
+    #output { top: 52% }
+  </style>
+</head>
+<body>
+  <main data-composition-id="edit" data-width="1920" data-height="1080" data-duration="3">
+    <section id="input" data-om-id="request"></section>
+    <section id="output" data-om-id="result"></section>
+  </main>
+  <script>
+    const film = document.querySelector("main");
+    const duration = Number(film.dataset.duration);
+    const clock = { t: 0 };
+    const timeline = gsap.timeline({ paused: true }).to(clock, {
+      t: duration, duration, ease: "none", onUpdate: () => CraftKit.seek(clock.t)
+    });
+    timeline.fromTo("#input", { x: 36 }, { x: 0, duration: 0.55, ease: "power2.out" }, 0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines[film.dataset.compositionId] = timeline;
+    window.__seek = t => { timeline.seek(t, false); CraftKit.seek(clock.t); };
+    window.__legible = t => { window.__seek(t); return CraftKit.legible(clock.t); };
+
+    window.__ready = (async () => {
+      const response = await fetch("primitives/streaming-text.html");
+      if (!response.ok) throw new Error("Could not load streaming-text");
+      const html = await response.text();
+      const request = CraftKit.mount("#input", html, { variables: { size: 48 }, slots: {
+        words: '<span class="w">标记</span> <span class="w">第三个镜头</span> <span class="w">的入点</span>'
+      } });
+      const result = CraftKit.mount("#output", html, { startOffset: 1.25, variables: { size: 38 }, slots: {
+        words: '<span class="w">时间线</span> <span class="w">已定位到</span> <span class="w">选中帧</span>'
+      } });
+      await Promise.all([request.ready, result.ready]);
+      window.__seek(0);
+    })();
+    window.OM?.ready?.(window.__ready);
+  </script>
+</body>
+</html>

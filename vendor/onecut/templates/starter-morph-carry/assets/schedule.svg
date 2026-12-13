@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 32">
+  <defs><pattern id="hours" width="18" height="32" patternUnits="userSpaceOnUse">
+    <path d="M1 10V28" stroke="#18211b" opacity=".35" stroke-width="2"/>
+  </pattern></defs>
+  <rect x="0" width="433" height="32" fill="url(#hours)"/>
+  <rect x="138" width="14" height="31" rx="7" fill="#15803d"/>
+</svg>

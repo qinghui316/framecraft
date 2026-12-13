@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id": "subject", "type": "string", "label": "Subject", "default": "Checkout trace"}]'>
+<head>
+<meta charset="utf-8">
+<title>Gauge / Trace a slow call</title>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/om.js"></script>
+<script src="vendor/om-motion.js"></script>
+<script src="vendor/om-uikit.js"></script>
+<style>
+@font-face { font-family: Inter; src: url("assets/fonts/Inter-var.woff") format("woff"); font-weight: 100 900; }
+@font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-500.woff") format("woff"); font-weight: 500; }
+@font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-700.woff") format("woff"); font-weight: 700; }
+:root { --ground: #f6f7f5; --card: #ffffff; --ink: #18211b; --accent: #15803d; --wash: #e3f3e9; --line: rgb(24 33 27 / 16%); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); }
+#film { position: relative; overflow: hidden; width: 1920px; height: 1080px; color: var(--ink); background: var(--ground); font: 500 32px/1.25 Inter, "Noto Sans SC", sans-serif; }
+#world { position: absolute; inset: 0; transform-origin: 0 0; }
+.surface { background: var(--card); border: 2px solid var(--line); box-shadow: inset 0 2px var(--card), 0 24px 52px -30px rgb(24 33 27 / 26%); }
+h1, h2, p { margin: 0; }
+.dashboard { position: absolute; left: 244px; top: 186px; width: 1432px; height: 708px; padding: 48px 58px; border-radius: 28px; }
+header { display: flex; justify-content: space-between; padding-bottom: 26px; border-bottom: 2px solid var(--line); }
+.overview { display: flex; gap: 80px; align-items: baseline; margin: 34px 0; }
+h1 { font-size: 66px; letter-spacing: -.04em; }
+.timeline { position: relative; height: 330px; padding: 24px 34px; border-radius: 18px; background: var(--ground); }
+.row { display: flex; align-items: center; gap: 25px; height: 70px; }
+.row span { width: 220px; }
+.bar { height: 24px; border-radius: 12px; background: var(--ink); opacity: .24; }
+#span { position: absolute; left: 686px; top: 124px; width: 375px; padding: 10px 18px; background: var(--wash); border-radius: 8px; }
+#span strong { display: flex; justify-content: space-between; font-size: 28px; }
+#span code { display: block; margin-top: 8px; font-size: 21px; }
+footer { margin-top: 24px; display: flex; justify-content: space-between; font-size: 27px; }
+</style>
+</head>
+<body>
+<main id="film" data-composition-id="film" data-om-signature="off" data-width="1920" data-height="1080">
+<div id="world">
+  <article class="surface dashboard">
+    <header><strong>Gauge</strong><span>Production &nbsp; / &nbsp; Traces</span></header>
+    <div class="overview"><h1 data-var-text="subject">Checkout trace</h1><span>240 ms total</span><img width="232" height="62" src="assets/latency-trace.svg" alt="Recent request times with the slow request selected"></div>
+    <div class="timeline">
+      <div class="row"><span>Request</span><i class="bar" style="width:80%"></i></div>
+      <div class="row"><span>Authenticate</span><i class="bar" style="width:18%"></i></div>
+      <div class="row"><span>Inventory</span></div>
+      <div id="span" data-om-id="span"><strong>Database <b id="latency">156 ms</b></strong><code>SELECT stock<br>FROM inventory</code></div>
+    </div>
+    <footer><span>GET /checkout</span><span id="finding">3 spans recorded</span></footer>
+  </article>
+</div>
+</main>
+<script>
+const defaults = JSON.parse(document.documentElement.dataset.compositionVariables);
+const V = { ...Object.fromEntries(defaults.map(v => [v.id, v.default])), ...OM.vars() };
+for (const el of document.querySelectorAll('[data-var-text]')) el.textContent = V[el.dataset.varText];
+const root = document.getElementById('film');
+const world = document.getElementById('world');
+const beats = [
+  {"id": "overview", "t": 0, "dur": 2, "mode": "drift", "box": [640, 360, 640, 360], "zoom": 0.96},
+  {"id": "isolate", "t": 2, "dur": 1.5, "mode": "chase", "box": [770, 375, 640, 360], "zoom": 1.35},
+  {"id": "sample", "t": 3.5, "dur": 2.5, "mode": "read", "box": [830, 370, 640, 360], "zoom": 1.75},
+  {"id": "dive", "t": 6.0, "dur": 0.75, "mode": "chase", "box": [850, 415, 640, 360], "zoom": 2.18},
+  {"id": "query", "t": 6.75, "dur": 3, "mode": "read", "box": [870, 468, 640, 360], "zoom": 2.68},
+  {"id": "reveal", "t": 9.75, "dur": 3, "mode": "pullback", "box": [640, 360, 640, 360], "zoom": 0.96, "moveDur": 1.2},
+  {"id": "summary", "t": 12.75, "dur": 2, "mode": "read", "box": [640, 380, 640, 360], "zoom": 1.03}
+];
+const op = OM.operator(beats, { W: 1920, H: 1080 });
+op.bind(root);
+const tl = gsap.timeline({ paused: true });
+for (const beat of beats) tl.addLabel('scene:' + beat.id, beat.t);
+const last = beats[beats.length - 1];
+const D = last.t + last.dur;
+const latency = document.getElementById('latency');
+const finding = document.getElementById('finding');
+function draw(t) {
+  world.style.transform = `matrix(${op.view(t).join(',')})`;
+  const elapsed = OM.motion.sstep(2, 3.75, t);
+  latency.textContent = Math.round(156 + 12 * elapsed) + ' ms';
+  finding.parentElement.style.opacity = 1 - OM.motion.sstep(6, 6.7, t) + OM.motion.sstep(9.75, 10.9, t);
+  finding.textContent = t < 6.7 ? '3 spans recorded' : 'Database query used 70% of request time';
+}
+OM.clock(tl, draw, D);
+(window.__timelines ||= {}).film = tl;
+</script>
+</body>
+</html>

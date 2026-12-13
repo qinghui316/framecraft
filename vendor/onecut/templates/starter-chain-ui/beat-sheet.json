@@ -1,0 +1,132 @@
+{
+  "version": "1.0",
+  "template": "starter-chain-ui",
+  "title": "Press / Make a contact sheet",
+  "fps": 60,
+  "size": [
+    1920,
+    1080
+  ],
+  "duration": 12.75,
+  "bpm": 120,
+  "palette": {
+    "ground": "#f6f7f5",
+    "surface": "#ffffff",
+    "ink": "#18211b",
+    "accent": "#15803d"
+  },
+  "beats": [
+    {
+      "id": "aim",
+      "t": 0,
+      "dur": 2,
+      "mode": "chase",
+      "box": [
+        525,
+        330,
+        640,
+        360
+      ],
+      "zoom": 1.21
+    },
+    {
+      "id": "press",
+      "t": 2,
+      "dur": 0.75,
+      "mode": "impact",
+      "box": [
+        310,
+        243,
+        640,
+        360
+      ],
+      "zoom": 1.55,
+      "omega": 10,
+      "zeta": 1,
+      "amp": 4,
+      "carryFrom": "aim",
+      "carryObject": "album"
+    },
+    {
+      "id": "drop",
+      "t": 2.75,
+      "dur": 1.5,
+      "mode": "chase",
+      "box": [
+        540,
+        378,
+        640,
+        360
+      ],
+      "zoom": 1.18,
+      "carryFrom": "press",
+      "carryObject": "album"
+    },
+    {
+      "id": "compose",
+      "t": 4.25,
+      "dur": 2,
+      "mode": "chase",
+      "box": [
+        660,
+        380,
+        640,
+        360
+      ],
+      "zoom": 1.36,
+      "carryFrom": "drop",
+      "carryObject": "album"
+    },
+    {
+      "id": "proof",
+      "t": 6.25,
+      "dur": 2.75,
+      "mode": "read",
+      "box": [
+        690,
+        390,
+        640,
+        360
+      ],
+      "zoom": 1.52,
+      "carryFrom": "compose",
+      "carryObject": "album",
+      "readWindow": true
+    },
+    {
+      "id": "develop",
+      "t": 9.0,
+      "dur": 0.75,
+      "mode": "impact",
+      "box": [
+        770,
+        495,
+        640,
+        360
+      ],
+      "zoom": 1.14,
+      "carryFrom": "proof",
+      "carryObject": "album",
+      "omega": 10,
+      "zeta": 1,
+      "hitAt": 9.28,
+      "amp": 6
+    },
+    {
+      "id": "print",
+      "t": 9.75,
+      "dur": 3,
+      "mode": "read",
+      "box": [
+        720,
+        450,
+        640,
+        360
+      ],
+      "zoom": 1.25,
+      "carryFrom": "develop",
+      "carryObject": "album",
+      "readWindow": true
+    }
+  ]
+}

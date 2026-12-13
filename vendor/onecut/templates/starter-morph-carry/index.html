@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id": "subject", "type": "string", "label": "Subject", "default": "Morning digest"}]'>
+<head>
+<meta charset="utf-8">
+<title>Fold / Build a workflow</title>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/om.js"></script>
+<script src="vendor/om-motion.js"></script>
+<script src="vendor/om-uikit.js"></script>
+<style>
+@font-face { font-family: Inter; src: url("assets/fonts/Inter-var.woff") format("woff"); font-weight: 100 900; }
+@font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-500.woff") format("woff"); font-weight: 500; }
+@font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-700.woff") format("woff"); font-weight: 700; }
+:root { --ground: #f6f7f5; --card: #ffffff; --ink: #18211b; --accent: #15803d; --wash: #e3f3e9; --line: rgb(24 33 27 / 16%); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); }
+#film { position: relative; overflow: hidden; width: 1920px; height: 1080px; color: var(--ink); background: var(--ground); font: 500 32px/1.25 Inter, "Noto Sans SC", sans-serif; }
+#world { position: absolute; inset: 0; transform-origin: 0 0; }
+.surface { background: var(--card); border: 2px solid var(--line); box-shadow: inset 0 2px var(--card), 0 24px 52px -30px rgb(24 33 27 / 26%); }
+h1, h2, p { margin: 0; }
+#recipe { position: absolute; overflow: hidden; padding: 0 58px; }
+.contents { position: absolute; inset: 0; display: flex; align-items: center; gap: 26px; padding: 0 54px; white-space: nowrap; }
+.key { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 18px; background: var(--wash); font-size: 32px; }
+.contents small { font-size: 24px; }
+.command, .saved strong { font-size: 48px; }
+.details, .graph { flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; }
+.contents h1 { font-size: 64px; letter-spacing: -.04em; }
+.route { display: flex; align-items: center; margin-top: 12px; }
+.node { border: 2px solid var(--line); border-radius: 18px; padding: 22px 26px; }
+.node:last-child { background: var(--wash); border-color: var(--accent); }
+.wire { width: 54px; border-top: 4px solid var(--accent); }
+.schedule { width: 440px; height: 32px; }
+</style>
+</head>
+<body>
+<main id="film" data-composition-id="film" data-om-signature="off" data-width="1920" data-height="1080">
+<div id="world">
+  <article class="surface" id="recipe" data-om-id="recipe">
+    <div class="contents command"><b class="key">/</b> Create a workflow</div>
+    <div class="contents details"><small>Daily recipe</small><h1 data-var-text="subject">Morning digest</h1><p>Collect the overnight notes at 08:00.</p><img class="schedule" src="assets/schedule.svg" alt="Daily schedule with the morning run selected"></div>
+    <div class="contents graph"><strong data-var-text="subject">Morning digest</strong>
+      <div class="route"><span class="node">08:00</span><i class="wire"></i><span class="node">Collect</span><i class="wire"></i><span class="node">Send digest</span></div>
+    </div>
+    <div class="contents saved"><b class="key">&check;</b><div><small>Workflow saved</small><br><strong data-var-text="subject">Morning digest</strong></div></div>
+  </article>
+</div>
+</main>
+<script>
+const defaults = JSON.parse(document.documentElement.dataset.compositionVariables);
+const V = { ...Object.fromEntries(defaults.map(v => [v.id, v.default])), ...OM.vars() };
+for (const el of document.querySelectorAll('[data-var-text]')) el.textContent = V[el.dataset.varText];
+const root = document.getElementById('film');
+const world = document.getElementById('world');
+const beats = [
+  {"id": "command", "t": 0, "dur": 2, "mode": "chase", "box": [460, 350, 640, 360], "zoom": 1.35},
+  {"id": "expand", "t": 2, "dur": 1.5, "mode": "chase", "box": [550, 360, 640, 360], "zoom": 1.12},
+  {"id": "inspect", "t": 3.5, "dur": 2.75, "mode": "read", "box": [580, 360, 640, 360], "zoom": 1.32},
+  {"id": "connect", "t": 6.25, "dur": 0.75, "mode": "chase", "box": [670, 350, 640, 360], "zoom": 1.06},
+  {"id": "trace", "t": 7.0, "dur": 2.75, "mode": "read", "box": [720, 365, 640, 360], "zoom": 1.24},
+  {"id": "fold", "t": 9.75, "dur": 0.75, "mode": "impact", "box": [760, 350, 640, 360], "zoom": 1.04},
+  {"id": "saved", "t": 10.5, "dur": 2.75, "mode": "read", "box": [770, 375, 640, 360], "zoom": 1.38}
+];
+const op = OM.operator(beats, { W: 1920, H: 1080 });
+op.bind(root);
+const tl = gsap.timeline({ paused: true });
+for (const beat of beats) tl.addLabel('scene:' + beat.id, beat.t);
+const last = beats[beats.length - 1];
+const D = last.t + last.dur;
+const recipe = document.getElementById('recipe');
+const contents = [...recipe.children];
+const forms = [
+  { x: 384, y: 460, w: 790, h: 140, r: 70 },
+  { x: 460, y: 370, w: 880, h: 340, r: 30 },
+  { x: 520, y: 385, w: 1040, h: 320, r: 38 },
+  { x: 692, y: 450, w: 796, h: 210, r: 105 },
+];
+const folds = [[1.8, 3.75], [6.25, 7.32], [9.75, 10.85]];
+function draw(t) {
+  world.style.transform = `matrix(${op.view(t).join(',')})`;
+  const phase = t < folds[1][0] ? 0 : t < folds[2][0] ? 1 : 2;
+  const [start, end] = folds[phase];
+  const from = forms[phase], to = forms[phase + 1];
+  const rect = OM.morphRect(t, start, end, from, to, { curve: OM.motion.ease.smoother });
+  const arc = OM.hop(t, start, end, from, to, { height: 32 });
+  recipe.style.transform = `translate(${arc.x}px, ${arc.y}px)`;
+  recipe.style.width = rect.w + 'px';
+  recipe.style.height = rect.h + 'px';
+  recipe.style.borderRadius = rect.r + 'px';
+  contents.forEach((layer, i) => {
+    const outgoing = 1 - OM.motion.sstep(0.12, 0.48, rect.k);
+    const incoming = OM.motion.sstep(0.48, 0.86, rect.k);
+    layer.style.opacity = i === phase ? outgoing : i === phase + 1 ? incoming : 0;
+  });
+}
+OM.clock(tl, draw, D);
+(window.__timelines ||= {}).film = tl;
+</script>
+</body>
+</html>

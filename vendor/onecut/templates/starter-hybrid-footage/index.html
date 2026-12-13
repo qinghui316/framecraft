@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id": "subject", "type": "string", "label": "Subject", "default": "Tide study"}, {"id": "footage", "type": "string", "label": "Local footage path", "default": ""}]'>
+<head>
+<meta charset="utf-8">
+<title>Splice / Mark a frame</title>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/om.js"></script>
+<script src="vendor/om-motion.js"></script>
+<script src="vendor/om-uikit.js"></script>
+<style>
+@font-face { font-family: Inter; src: url("assets/fonts/Inter-var.woff") format("woff"); font-weight: 100 900; }
+@font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-500.woff") format("woff"); font-weight: 500; }
+@font-face { font-family: "Noto Sans SC"; src: url("assets/fonts/NotoSansSC-700.woff") format("woff"); font-weight: 700; }
+:root { --ground: #f6f7f5; --card: #ffffff; --ink: #18211b; --accent: #15803d; --wash: #e3f3e9; --line: rgb(24 33 27 / 16%); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); }
+#film { position: relative; overflow: hidden; width: 1920px; height: 1080px; color: var(--ink); background: var(--ground); font: 500 32px/1.25 Inter, "Noto Sans SC", sans-serif; }
+#world { position: absolute; inset: 0; transform-origin: 0 0; }
+.surface { background: var(--card); border: 2px solid var(--line); box-shadow: inset 0 2px var(--card), 0 24px 52px -30px rgb(24 33 27 / 26%); }
+h1, h2, p { margin: 0; }
+#monitor { position: absolute; left: 140px; top: 258px; width: 920px; height: 667px; border-radius: 26px; }
+.titlebar, .transport { position: absolute; left: 32px; right: 32px; display: flex; align-items: center; justify-content: space-between; }
+.titlebar { top: 24px; } .transport { bottom: 20px; font-size: 26px; }
+#live-slot { position: absolute; left: 160px; top: 350px; width: 880px; height: 495px; overflow: hidden; background: var(--wash); }
+#live-slot > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.notes { position: absolute; left: 1120px; top: 350px; width: 640px; }
+.notes h1 { font-size: 78px; margin: 18px 0 44px; letter-spacing: -.045em; }
+.entry { border-top: 2px solid var(--line); padding: 28px 0; display: flex; align-items: baseline; gap: 26px; }
+.entry b { font-size: 36px; }
+#flag { display: inline-block; padding: 10px 22px; background: var(--wash); border-radius: 30px; }
+</style>
+</head>
+<body>
+<main id="film" data-composition-id="film" data-om-signature="off" data-width="1920" data-height="1080">
+<div id="world">
+  <article id="monitor" class="surface" data-om-id="monitor">
+    <div class="titlebar"><strong>Source monitor</strong><span>Take A</span></div>
+    <div class="transport"><span>&#9656; &nbsp; Preview</span><span id="marker">No marker</span></div>
+  </article>
+  <div id="live-slot">
+    <img src="assets/tide-pool.svg" alt="Illustrated preview of a tide pool">
+    <svg viewBox="0 0 880 495" aria-hidden="true">
+      <g id="tide" fill="none" stroke="var(--ink)" stroke-width="4" opacity=".32">
+        <path d="M-60 340 Q125 310 310 340 T680 340 T1050 340 M-70 365 Q120 338 310 365 T690 365 T1070 365"/>
+      </g>
+    </svg>
+  </div>
+  <article class="notes">
+    <small>Field notes</small><h1 data-var-text="subject">Tide study</h1>
+    <div class="entry"><span>Take A</span><b>Tide pool</b></div>
+    <div class="entry"><span>Marker</span><span id="note">Awaiting selection</span></div>
+    <span id="flag">In review</span>
+  </article>
+</div>
+</main>
+<script>
+const defaults = JSON.parse(document.documentElement.dataset.compositionVariables);
+const V = { ...Object.fromEntries(defaults.map(v => [v.id, v.default])), ...OM.vars() };
+for (const el of document.querySelectorAll('[data-var-text]')) el.textContent = V[el.dataset.varText];
+const root = document.getElementById('film');
+const world = document.getElementById('world');
+const beats = [
+  {"id": "preview", "t": 0, "dur": 2, "mode": "chase", "box": [440, 375, 640, 360], "zoom": 1.22},
+  {"id": "mark", "t": 2, "dur": 0.75, "mode": "impact", "box": [480, 425, 640, 360], "zoom": 1.38},
+  {"id": "split", "t": 2.75, "dur": 2, "mode": "pullback", "box": [610, 375, 640, 360], "zoom": 0.91, "moveDur": 1.2},
+  {"id": "review", "t": 4.75, "dur": 3, "mode": "read", "box": [640, 360, 640, 360], "zoom": 1, "live": [[160, 350, 880, 495]]},
+  {"id": "pick", "t": 7.75, "dur": 0.75, "mode": "chase", "box": [790, 375, 640, 360], "zoom": 1.14},
+  {"id": "log", "t": 8.5, "dur": 1.5, "mode": "chase", "box": [830, 415, 640, 360], "zoom": 1.27},
+  {"id": "archive", "t": 10.0, "dur": 2.75, "mode": "read", "box": [640, 360, 640, 360], "zoom": 1, "live": [[160, 350, 880, 495]]}
+];
+const op = OM.operator(beats, { W: 1920, H: 1080 });
+op.bind(root);
+const tl = gsap.timeline({ paused: true });
+for (const beat of beats) tl.addLabel('scene:' + beat.id, beat.t);
+const last = beats[beats.length - 1];
+const D = last.t + last.dur;
+const slot = document.getElementById('live-slot');
+const tide = document.getElementById('tide');
+const marker = document.getElementById('marker');
+const note = document.getElementById('note');
+const flag = document.getElementById('flag');
+if (V.footage) {
+  const clip = document.createElement('video');
+  clip.muted = true;
+  clip.playsInline = true;
+  clip.dataset.varSrc = 'footage';
+  clip.src = V.footage;
+  slot.replaceChildren(clip);
+}
+function draw(t) {
+  world.style.transform = `matrix(${op.view(t).join(',')})`;
+  if (!V.footage) tide.setAttribute('transform', `translate(${22 * Math.sin(t * 1.4)} 0)`);
+  marker.textContent = t < 2 ? 'No marker' : 'Marked at 00:02';
+  note.textContent = t < 2 ? 'Awaiting selection' : '00:02 / Incoming tide';
+  flag.textContent = t < 7.75 ? 'In review' : 'Take selected';
+}
+OM.clock(tl, draw, D);
+(window.__timelines ||= {}).film = tl;
+</script>
+</body>
+</html>
