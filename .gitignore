@@ -7,3 +7,6 @@ out/
 qc/
 .DS_Store
 Thumbs.db
+
+# 本机真实项目案例，含客户产品画面，不随仓库分发
+assets/exemplars/suzhou-garden-promo/
